@@ -1,0 +1,80 @@
+\chapter{Introduction}
+\label{sec:introduction}
+
+Wildfires pose one of the most severe environmental, social, and economic threats across fire-prone regions worldwide, including 
+the United States, Australia, Brazil, and Mediterranean Europe. Portugal is among the European countries most heavily affected, 
+experiencing recurring extreme fire seasons that cause widespread ecological destruction, property and infrastructure loss, and 
+tragic human casualties—most notably during the catastrophic 2017 fires and subsequent severe seasons. As climate change drives 
+higher temperatures and prolonged droughts, wildfire seasons are becoming longer, more intense, and harder to manage.
+
+Given these impacts, improving our ability to anticipate where and when wildfires are likely to ignite is essential for proactive 
+risk management and decision support. Early, reliable risk forecasts enable civil protection agencies and forest managers to allocate 
+surveillance and suppression resources more effectively before fires escalate out of control.
+
+\section{Context and Motivation}
+\label{sec:context_motivation}
+
+Wildfire ignition is a complex phenomenon governed by the interaction of dynamic meteorological conditions, static landscape characteristics, 
+and human activity. Extended droughts, elevated temperatures, sudden drops in relative humidity, and strong or shifting winds dry out soils and surface fuels 
+and create conditions favorable for ignition and rapid spread. At the same time, local topography—such as elevation, slope, aspect, and terrain roughness—strongly influences how susceptible a specific location is to burning. Human activities, 
+whether accidental or intentional, further compound these natural drivers in regions where wildland and human infrastructure intersect.
+
+In recent years, intelligent monitoring and decision support systems have increasingly relied on machine learning to combine heterogeneous 
+environmental data sources—such as meteorological grids, satellite-derived terrain models, fire-weather indices, and historical fire records—to 
+estimate wildfire occurrence risk~\cite{miao_forest_fire_2023,cho_anthropogenic_wildfire_2026}. However, predicting wildfire ignition remains 
+difficult due to two fundamental challenges:
+
+\begin{itemize}
+    \item \textbf{Extreme class imbalance:} Active wildfire ignitions are rare events, representing fewer than 2\% of spatio-temporal observations. Models trained directly on fire labels struggle to learn generalizable pre-ignition patterns without overfitting to a limited number of historical events.
+    \item \textbf{A modeling trade-off between context and interpretability:} Standard tabular models excel at capturing sharp local thresholds on terrain and fire-weather variables and provide transparent explanations, but they treat each location and time step largely in isolation—overlooking broader regional weather trajectories and spatial neighborhood dynamics. Conversely, deep spatio-temporal models~\cite{gao_earthformer_2022,zhang_esst_2024} can capture regional weather evolution across space and time, yet they often overfit sparse ignition labels and lack the transparency needed for operational trust.
+\end{itemize}
+
+To bridge this gap, this research investigates a hybrid approach that separates the modeling of normal regional weather dynamics from the prediction of rare wildfire ignitions. Instead of relying solely on scarce ignition labels to train a deep spatio-temporal model, normal weather behavior across the landscape is learned in an unsupervised manner~\cite{xu_anomaly_transformer_2022} so that unusual meteorological departures can be isolated as weather anomaly signals. Combining these regional anomaly signals with local topographic, fire-weather, and historical fire context in an interpretable tabular model offers a promising path toward predictions that are both accurate and understandable for decision-makers.
+
+\subsection{SUDOE SenForFire}
+\label{subsec:senforfire}
+
+This thesis is developed within the context of the European Interreg SUDOE \textbf{SenForFire} project, a transnational initiative that brings
+ together academic, technological, and civil-protection partners across Southwestern Europe to build an intelligent decision-support system 
+ for wildfire risk management. SenForFire integrates environmental monitoring—such as Wireless Sensor Networks (WSNs), meteorological data, 
+ and remote-sensing sources—to strengthen early warning, risk assessment, and proactive fire surveillance across high-risk pilot regions. 
+ By developing an anomaly-guided and explainable risk-prediction module, this work directly supports SenForFire's goal 
+ of delivering timely, interpretable wildfire risk insights to municipalities, forest managers, and emergency response teams.
+
+\section{Objectives}
+\label{sec:objectives}
+
+Considering the challenges outlined above, the primary objective of this thesis is to investigate whether combining spatio-temporal weather anomaly detection with interpretable tabular modeling improves wildfire ignition prediction and explainability. To achieve this goal, the following specific objectives are defined:
+
+\begin{enumerate}
+    \item \textbf{State-of-the-art analysis:} Review existing literature on wildfire occurrence prediction, spatio-temporal modeling, anomaly detection, and hybrid deep-tabular approaches to identify methodological gaps.
+    \item \textbf{Spotting pre-ignition weather anomalies:} Investigate how unsupervised spatio-temporal modeling can capture unusual meteorological departures prior to wildfire ignition without relying on scarce fire labels.
+    \item \textbf{Hybrid risk modeling:} Formulate a hybrid prediction approach that integrates regional weather anomaly signals with local topographic, fire-weather, and historical fire data.
+    \item \textbf{Comparative evaluation:} Benchmark the proposed hybrid approach against standalone tabular, deep spatio-temporal, and anomaly-based baselines under rigorous validation splits.
+    \item \textbf{Interpretability assessment:} Evaluate model explanations to verify that predicted wildfire risks reflect meaningful interactions between abnormal weather conditions and local landscape susceptibility.
+\end{enumerate}
+
+\section{Document Organization}
+\label{sec:doc_organization}
+
+This intermediate report is organized into five chapters:
+
+\begin{itemize}
+    \item \textbf{Chapter 1 — Introduction:} Presents the motivation and context of wildfire prediction, defines the core research problem, 
+    and outlines the main objectives and structure of the report.
+    \item \textbf{Chapter 2 — Background:} Introduces the foundational concepts of wildfire risk management, environmental data sources, 
+    spatio-temporal modeling, anomaly detection, and explainable machine learning.
+    \item \textbf{Chapter 3 — State of the Art:} Reviews relevant literature on machine learning for wildfire prediction, 
+    spatio-temporal Transformers, unsupervised anomaly detection, and hybrid modeling frameworks.
+    \item \textbf{Chapter 4 — Proposed Approach and Work Plan:} Details the proposed hybrid methodology, 
+    dataset preparation, planned evaluation protocol, risk analysis, and schedule for the next phase of the thesis.
+    \item \textbf{Chapter 5 — Conclusion:} Summarizes the progress achieved so far and outlines the next steps toward 
+    completing the research.
+\end{itemize}
+
+\cleardoublepage
+
+\glsresetall
+
+
+

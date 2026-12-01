@@ -1,0 +1,10 @@
+\babel@toc {english}{}\relax 
+\contentsline {chapter}{\numberline {1}Introduction}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Context and Motivation}{1}{section.1.1}%
+\contentsline {subsection}{\numberline {1.1.1}SUDOE SenForFire}{2}{subsection.1.1.1}%
+\contentsline {section}{\numberline {1.2}Objectives}{2}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Document Organization}{3}{section.1.3}%
+\contentsline {chapter}{\numberline {2}Conclusion}{5}{chapter.2}%
+\contentsline {chapter}{References}{7}{chapter*.8}%
+\contentsline {chapter}{Appendix \numberline {A}Title for the first appendix}{11}{appendix.1.A}%
+\contentsline {chapter}{Appendix \numberline {B}Title for the second appendix}{13}{appendix.1.B}%
