@@ -1,0 +1,80 @@
+\chapter{Background}
+\label{sec:background}
+
+Wildfire research has evolved from manual observation and empirical fire-danger tables to modern data-driven decision support systems powered by remote sensing, environmental monitoring networks, and machine learning. Across the literature, wildfire studies generally address four complementary tasks:
+
+\begin{itemize}
+    \item \textbf{Fire occurrence prediction:} Estimating where and when wildfires are likely to ignite based on weather, landscape, and historical patterns.
+    \item \textbf{Active fire detection:} Identifying ongoing ignitions early using satellite sensors, cameras, or ground-based sensor networks.
+    \item \textbf{Fire spread modeling:} Simulating how an active fire propagates across terrain under changing wind and fuel conditions.
+    \item \textbf{Burned area and severity assessment:} Quantifying the ecological and physical impact of a fire after it has occurred.
+\end{itemize}
+
+This chapter introduces the foundational concepts underlying wildfire occurrence prediction. It covers forest fire management and decision support systems, the environmental data modalities and fire-weather indices used to characterize ignition risk, the challenges of spatio-temporal modeling under extreme class imbalance, and the core machine learning, anomaly detection, and explainability paradigms relevant to this thesis.
+
+\section{Forest Fire Management and Decision Support Systems}
+\label{sec:fire_management_dss}
+
+Forest fire management encompasses the strategies and operational processes used to mitigate the social, economic, and ecological impacts of wildfires. Rather than aiming to eliminate fire entirely—since fire plays a natural ecological role in regulating ecosystems and reducing accumulated biomass—modern management seeks to balance three core phases:
+
+\begin{itemize}
+    \item \textbf{Prevention:} Reducing ignition likelihood and potential severity through fuel management, public awareness, and proactive risk monitoring.
+    \item \textbf{Detection and Early Warning:} Identifying high-risk conditions and active ignitions as early as possible using meteorological forecasts, remote sensing, and ground sensors.
+    \item \textbf{Suppression:} Coordinating ground crews, machinery, and aerial resources to contain and extinguish fires once they ignite.
+\end{itemize}
+
+To support these phases, civil protection agencies and forest managers rely on \textbf{Decision Support Systems (DSS)}—software platforms that integrate heterogeneous datasets and predictive models into actionable risk assessments. A wildfire DSS typically combines data retrieval pipelines (aggregating weather, terrain, and historical records), risk indices and thematic hazard maps, fire behavior models, and resource dispatch tools. Timely, reliable ignition probability forecasts are particularly valuable for prevention and preparedness, allowing limited surveillance and firefighting resources to be positioned proactively in high-risk regions before an outbreak occurs.
+
+\section{Environmental Data Sources and Fire Weather Indices}
+\label{sec:data_sources_fwi}
+
+Predicting wildfire ignition requires combining dynamic atmospheric conditions with static landscape characteristics and historical fire context. Key data modalities commonly used in wildfire prediction include:
+
+\begin{itemize}
+    \item \textbf{Meteorological and soil variables:} Gridded weather datasets and reanalysis products provide time series of air temperature, dewpoint, relative humidity, wind components and speed, precipitation, atmospheric pressure, surface heat fluxes, and multi-layer soil temperature and moisture. Together, these variables capture both short-term weather shifts and longer-term drying trends.
+    \item \textbf{Topographic descriptors:} Derived from Digital Elevation Models (DEMs), static terrain attributes—such as elevation, slope, aspect (directional exposure such as eastness and northness), and terrain roughness—strongly influence local microclimates, solar heating, wind exposure, and fire spread potential.
+    \item \textbf{Historical fire records:} Georeferenced ignition archives provide ground-truth labels for model training as well as historical context, such as local fire recurrence, seasonal priors, and recent fire activity in neighboring areas.
+\end{itemize}
+
+In addition to raw meteorological measurements, operational wildfire agencies widely rely on standardized danger indices, most notably the \textbf{Canadian Forest Fire Weather Index (FWI) System}~\cite{vanwagner_fwi_1987}. The FWI system transforms daily weather observations (temperature, relative humidity, wind speed, and 24-hour precipitation) into six physically motivated components: three fuel moisture codes—the Fine Fuel Moisture Code (FFMC), Duff Moisture Code (DMC), and Drought Code (DC)—and three fire behavior indices—the Initial Spread Index (ISI), Buildup Index (BUI), and the overall Fire Weather Index (FWI). These indices serve as established meteorological proxies for fuel dryness and potential fire intensity.
+
+\section{Spatial and Temporal Wildfire Prediction}
+\label{sec:spatiotemporal_prediction}
+
+Wildfire risk varies continuously across both space and time. Temporally, ignition likelihood is shaped by seasonal cycles, multi-week drought accumulation, and rapid intra-day fluctuations in temperature, humidity, and wind. Spatially, neighboring grid cells share regional weather systems and terrain corridors, meaning that conditions in surrounding areas provide valuable context for assessing risk at a given location. Modeling wildfire occurrence as a purely independent, point-by-point problem risks ignoring these spatial and temporal dependencies~\cite{dong_wildfire_2022}.
+
+At the same time, spatio-temporal wildfire prediction presents two major methodological challenges:
+
+\begin{itemize}
+    \item \textbf{Extreme class imbalance:} Across large geographic regions and multi-year timelines, active wildfire ignitions occur in only a tiny fraction of observations (often well below 2\%). Standard accuracy metrics are misleading in this setting, requiring evaluation metrics tailored to rare-event detection, such as Precision-Recall Area Under the Curve (PR-AUC), F1-score, and probability calibration.
+    \item \textbf{Temporal validation and data leakage:} Because weather and fire history evolve chronologically, evaluating models using random train-test splits can leak future information into past predictions and inflate performance estimates. Strict chronological splitting and careful removal of post-ignition variables are essential for realistic operational evaluation.
+\end{itemize}
+
+\section{Machine Learning Paradigms for Wildfire Risk}
+\label{sec:ml_paradigms}
+
+Modern wildfire prediction systems draw on several complementary machine learning paradigms, each with distinct strengths and limitations~\cite{miao_forest_fire_2023,cho_anthropogenic_wildfire_2026}.
+
+\subsection{Gradient Boosted Decision Trees}
+\label{subsec:gbdt}
+
+Gradient Boosted Decision Trees (GBDTs), such as XGBoost and LightGBM~\cite{ke_lightgbm_2017}, are ensemble methods that build decision trees sequentially, with each tree correcting the residual errors of the previous ones. GBDTs remain a dominant baseline for tabular environmental data because they naturally capture non-linear feature interactions, handle heterogeneous feature scales (such as weather, terrain, and fire-history variables), train efficiently on large datasets, and support fast, exact post-hoc explainability. However, standard tabular GBDTs do not natively process multi-dimensional space-time grids unless spatial and temporal context is manually engineered into summary features.
+
+\subsection{Spatio-Temporal Deep Learning and Transformers}
+\label{subsec:st_transformers}
+
+Deep learning architectures—including Convolutional Neural Networks (CNNs), Recurrent Neural Networks (RNNs), and more recently Spatio-Temporal Transformers—are designed to learn representations directly from structured spatial grids and temporal sequences~\cite{gao_earthformer_2022,zhang_esst_2024}. By using self-attention mechanisms, Transformer-based models can weigh dependencies across distant time steps and neighboring spatial locations simultaneously, making them well suited for modeling complex atmospheric and environmental dynamics. Nevertheless, when trained end-to-end on rare binary ignition labels, deep spatio-temporal networks are prone to overfitting and offer limited transparency for operational users.
+
+\subsection{Unsupervised Anomaly Detection}
+\label{subsec:anomaly_detection}
+
+Unsupervised and self-supervised anomaly detection methods learn a model of normal system behavior without requiring labeled anomaly examples during training~\cite{zhao_xgbod_2018,xu_anomaly_transformer_2022,sanjalawe_tsad_2025}. In reconstruction-based approaches, a model learns to predict or reconstruct expected observations from contextual inputs; when unusual events occur, the discrepancy between predicted and observed values—the reconstruction residual—highlights anomalous departures. In environmental monitoring, this paradigm is particularly attractive because normal, fire-free weather observations are abundant, whereas verified ignition events are scarce.
+
+\subsection{Explainable Artificial Intelligence (XAI)}
+\label{subsec:xai}
+
+For wildfire prediction models to be trusted and adopted within operational decision support systems, predictions must be interpretable. Explainable Artificial Intelligence (XAI) techniques help bridge the gap between complex model outputs and human decision-making. In tree-based models, Shapley-based attribution methods (such as TreeSHAP~\cite{lundberg_treeshap_2020}) quantify how much each input feature contributes to an individual risk prediction~\cite{cho_anthropogenic_wildfire_2026,das_soil_burn_severity_2026}. Similarly, in reconstruction-based anomaly detectors, per-variable residuals provide a direct, physically meaningful indication of which environmental measurements deviated from normal expectations. Combining these perspectives enables both accurate risk estimation and transparent justification of wildfire alerts.
+
+\cleardoublepage
+
+\glsresetall

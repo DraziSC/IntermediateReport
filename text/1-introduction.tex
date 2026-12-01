@@ -38,8 +38,10 @@ This thesis is developed within the context of the European Interreg SUDOE \text
  together academic, technological, and civil-protection partners across Southwestern Europe to build an intelligent decision-support system 
  for wildfire risk management. SenForFire integrates environmental monitoring—such as Wireless Sensor Networks (WSNs), meteorological data, 
  and remote-sensing sources—to strengthen early warning, risk assessment, and proactive fire surveillance across high-risk pilot regions. 
- By developing an anomaly-guided and explainable risk-prediction module, this work directly supports SenForFire's goal 
- of delivering timely, interpretable wildfire risk insights to municipalities, forest managers, and emergency response teams.
+ Building on prior SenForFire MSc research at the University of Coimbra that established multi-source Portuguese wildfire datasets, fire-weather 
+ baselines, and leakage-aware evaluation practices~\cite{pires_development_2024,lopes_using_2025}, this work develops an anomaly-guided and 
+ explainable risk-prediction module to deliver timely, interpretable wildfire risk insights to municipalities, forest managers, and emergency 
+ response teams.
 
 \section{Objectives}
 \label{sec:objectives}
@@ -47,11 +49,16 @@ This thesis is developed within the context of the European Interreg SUDOE \text
 Considering the challenges outlined above, the primary objective of this thesis is to investigate whether combining spatio-temporal weather anomaly detection with interpretable tabular modeling improves wildfire ignition prediction and explainability. To achieve this goal, the following specific objectives are defined:
 
 \begin{enumerate}
-    \item \textbf{State-of-the-art analysis:} Review existing literature on wildfire occurrence prediction, spatio-temporal modeling, anomaly detection, and hybrid deep-tabular approaches to identify methodological gaps.
-    \item \textbf{Spotting pre-ignition weather anomalies:} Investigate how unsupervised spatio-temporal modeling can capture unusual meteorological departures prior to wildfire ignition without relying on scarce fire labels.
-    \item \textbf{Hybrid risk modeling:} Formulate a hybrid prediction approach that integrates regional weather anomaly signals with local topographic, fire-weather, and historical fire data.
-    \item \textbf{Comparative evaluation:} Benchmark the proposed hybrid approach against standalone tabular, deep spatio-temporal, and anomaly-based baselines under rigorous validation splits.
-    \item \textbf{Interpretability assessment:} Evaluate model explanations to verify that predicted wildfire risks reflect meaningful interactions between abnormal weather conditions and local landscape susceptibility.
+    \item \textbf{State-of-the-art analysis:} Review existing literature on wildfire occurrence prediction, spatio-temporal modeling, anomaly 
+    detection, and hybrid deep-tabular approaches to identify methodological gaps.
+    \item \textbf{Spotting pre-ignition weather anomalies:} Investigate how unsupervised spatio-temporal modeling can capture unusual 
+    meteorological departures prior to wildfire ignition without relying on scarce fire labels.
+    \item \textbf{Hybrid risk modeling:} Formulate a hybrid prediction approach that integrates regional weather anomaly signals with local 
+    topographic, fire-weather, and historical fire data.
+    \item \textbf{Comparative evaluation:} Benchmark the proposed hybrid approach against standalone tabular, deep spatio-temporal, and 
+    anomaly-based baselines under rigorous validation splits.
+    \item \textbf{Interpretability assessment:} Evaluate model explanations to verify that predicted wildfire risks reflect meaningful 
+    interactions between abnormal weather conditions and local landscape susceptibility.
 \end{enumerate}
 
 \section{Document Organization}
