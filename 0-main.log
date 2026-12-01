@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.11.24)  1 DEC 2026 13:20
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.11.24)  1 DEC 2026 13:55
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1026,7 +1026,9 @@ File: t1ppl.fd 2001/06/04 font definitions for T1/ppl.
 File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count394
 )
-(./0-main.aux)
+(./0-main.aux
+\g__glossaries_gls_ref_main_int=\count395
+)
 \openout1 = `0-main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 147.
@@ -1084,16 +1086,16 @@ LaTeX Font Info:    ... okay on input line 147.
 
 (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count395
+\scratchcounter=\count396
 \scratchdimen=\dimen359
 \scratchbox=\box84
-\nofMPsegments=\count396
-\nofMParguments=\count397
+\nofMPsegments=\count397
+\nofMParguments=\count398
 \everyMPshowfont=\toks67
-\MPscratchCnt=\count398
+\MPscratchCnt=\count399
 \MPscratchDim=\dimen360
-\MPnumerator=\count399
-\makeMPintoPDFobject=\count400
+\MPnumerator=\count400
+\makeMPintoPDFobject=\count401
 \everyMPtoPDFconversion=\toks68
 ) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
@@ -1268,7 +1270,19 @@ Self-Supervised Anomaly
 
 ] [10
 
-] (./frontmatter/6-abstract-PT.tex) [11] [12
+] (./frontmatter/6-abstract-PT.tex
+Overfull \hbox (2.63577pt too wide) in paragraph at lines 13--18
+\T1/ppl/m/it/12 Trans-former \T1/ppl/m/n/12 espaço-temporal é treinado ex-clu-s
+i-va-mente em perío-dos nor-mais, sem
+ []
+
+
+Overfull \hbox (13.72452pt too wide) in paragraph at lines 19--22
+\T1/ppl/m/n/12 gion-ais anó-malas in-ter-agem com o ter-reno lo-cal e as condiç
+ões am-bi-en-tais, apoiando
+ []
+
+) [11] [12
 
 ] (./0-main.toc
 LaTeX Font Info:    Trying to load font information for OT1+ppl on input line 3
@@ -1310,9 +1324,8 @@ File: ot1zplm.fd 2002/09/08 Fontinst v1.914 font definitions for OT1/zplm.
 
 ]
 
-Package glossaries Warning: Empty glossary for \printnoidxglossary[type={main}]
-. Rerun may be required (or you may have forgotten to use commands like \gls) o
-n input line 232.
+Package glossaries Info: Preparing to sort glossary `main' (total number of
+(glossaries)             referenced entries: 28)
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -1323,21 +1336,32 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 [15] [16
 
-] (./0-main.lof)
+] [17
+
+]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[18] (./0-main.lof)
 \tf@lof=\write6
 \openout6 = `0-main.lof'.
 
- [17
+ [19
 
-] [18
+
+] [20
 
 ] (./0-main.lot)
 \tf@lot=\write7
 \openout7 = `0-main.lot'.
 
- [19
+ [21
 
-] [20
+] [22
 
 ]
 (./text/1-introduction.tex
@@ -1633,27 +1657,49 @@ Appendix B.
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
-Package rerunfilecheck Info: File `0-main.out' has not changed.
-(rerunfilecheck)             Checksum: 44AA371952EAD76640714C4A85BF464D;5767.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `0-main.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `0-main.out':
+(rerunfilecheck)             Before: 44AA371952EAD76640714C4A85BF464D;5767
+(rerunfilecheck)             After:  60892AF0006D4C9D27AAC1834CBF2674;5767.
  ) 
 Here is how much of TeX's memory you used:
- 33797 strings out of 467533
- 659387 string characters out of 5422137
- 1183567 words of memory out of 5000000
- 61977 multiletter control sequences out of 15000+600000
- 670559 words of font info for 113 fonts, out of 8000000 for 9000
+ 34647 strings out of 467533
+ 673012 string characters out of 5422137
+ 1291063 words of memory out of 5000000
+ 62821 multiletter control sequences out of 15000+600000
+ 669884 words of font info for 112 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 99i,11n,131p,2495b,631s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></us
-r/share/texmf/fonts/type1/public/cm-super/sftt1200.pfb></usr/share/texlive/texm
-f-dist/fonts/type1/urw/palatino/uplb8a.pfb></usr/share/texlive/texmf-dist/fonts
-/type1/urw/palatino/uplr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/p
-alatino/uplr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplr
-i8a.pfb>
-Output written on 0-main.pdf (49 pages, 524676 bytes).
+ 197i,11n,292p,2495b,894s stack positions out of 10000i,1000n,20000p,200000b,200000s
+
+pdfTeX warning (dest): name{table.caption.8} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.7} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{chapter*.11} has been referenced but does not exist
+, replaced by a fixed one
+
+</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/
+share/texmf/fonts/type1/public/cm-super/sftt1200.pfb></usr/share/texlive/texmf-
+dist/fonts/type1/urw/palatino/uplb8a.pfb></usr/share/texlive/texmf-dist/fonts/t
+ype1/urw/palatino/uplr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/pal
+atino/uplr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplri8
+a.pfb>
+Output written on 0-main.pdf (51 pages, 528483 bytes).
 PDF statistics:
- 764 PDF objects out of 1000 (max. 8388607)
- 576 compressed objects within 6 object streams
- 117 named destinations out of 1000 (max. 500000)
+ 778 PDF objects out of 1000 (max. 8388607)
+ 588 compressed objects within 6 object streams
+ 124 named destinations out of 1000 (max. 500000)
  231 words of extra memory for PDF output out of 10000 (max. 10000000)
 

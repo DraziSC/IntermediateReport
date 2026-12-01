@@ -22,6 +22,6 @@
 \contentsline {section}{\numberline {3.6}SenForFire Previous Work}{14}{section.3.6}%
 \contentsline {section}{\numberline {3.7}Comparative Summary and Identified Gap}{15}{section.3.7}%
 \contentsline {chapter}{\numberline {4}Conclusion}{19}{chapter.4}%
-\contentsline {chapter}{References}{21}{chapter*.11}%
+\contentsline {chapter}{References}{21}{chapter*.13}%
 \contentsline {chapter}{Appendix \numberline {A}Title for the first appendix}{27}{appendix.1.A}%
 \contentsline {chapter}{Appendix \numberline {B}Title for the second appendix}{29}{appendix.1.B}%

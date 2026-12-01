@@ -4,12 +4,25 @@
 \label{sec:resumo}
 
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sed efficitur magna, et laoreet elit. Praesent sed nulla est. Cras in sem nec sem posuere hendrerit eget eu ligula. Duis tincidunt, lacus quis sollicitudin porttitor, nibh lorem tempor elit, nec tempus nunc ante id felis.
+Os incêndios florestais representam ameaças ambientais, sociais e económicas significativas, tornando essencial uma previsão de ignições atempada e fiável para a gestão do risco e o apoio à decisão. 
+Como as ignições de incêndios florestais são eventos raros — representando menos de 2\% das observações —, prever com exatidão onde e quando irão ocorrer continua a ser um desafio. 
+As abordagens existentes de aprendizagem automática capturam apenas parte do problema: os modelos tabulares padrão lidam bem com limiares locais de terreno e meteorologia de incêndio e oferecem 
+explicações claras, mas ignoram padrões meteorológicos espaciais e temporais mais amplos; por outro lado, os modelos espaço-temporais profundos conseguem acompanhar a dinâmica meteorológica regional ao longo do tempo, mas frequentemente 
+têm dificuldades com a escassez de dados de ignição e com uma interpretabilidade limitada.
 
+Para responder a estas limitações, este relatório intermédio apresenta a motivação, o enquadramento e a arquitetura proposta para um sistema híbrido em duas fases de previsão de ignição de incêndios florestais. 
+Na primeira fase, um \textit{Transformer} espaço-temporal é treinado exclusivamente em períodos normais, sem ocorrência de incêndios, para aprender o comportamento meteorológico esperado 
+na paisagem. Quando ocorrem condições anómalas de pré-ignição, o modelo captura estes desvios como sinais de anomalia meteorológica sem depender de rótulos raros de incêndio. 
+Na segunda fase, estes sinais de anomalia são combinados com variáveis locais topográficas, de meteorologia de incêndio e de histórico de incêndios num modelo de \textit{gradient boosting} para estimar a 
+probabilidade de ignição de incêndios florestais e explicar os principais fatores de risco.
+
+A próxima fase deste trabalho irá avaliar a abordagem híbrida proposta face a modelos de referência tabulares, de aprendizagem profunda e de deteção de anomalias autónomos, recorrendo a uma 
+validação cronológica rigorosa. O resultado esperado é um sistema de previsão de incêndios florestais mais preciso, fiável e transparente, que ajude a esclarecer como condições meteorológicas regionais anómalas 
+interagem com o terreno local e as condições ambientais, apoiando uma melhor gestão do risco de incêndios florestais.
 
 
 
 \section*{Palavras-Chave}
 \label{sec:palavras}
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sed efficitur magna, et laoreet elit. Praesent sed nulla est. Cras in sem nec sem posuere hendrerit eget eu ligula. Duis tincidunt, lacus quis sollicitudin porttitor, nibh lorem tempor elit, nec tempus nunc ante id felis. 
+Previsão de Ignição de Incêndios Florestais, Transformer Espaço-Temporal, Deteção de Anomalias Autossupervisionada, LightGBM, Fusão Multimodal de Dados, Inteligência Artificial Explicável (XAI)

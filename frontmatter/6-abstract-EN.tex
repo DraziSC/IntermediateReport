@@ -6,19 +6,19 @@
 
 Wildfires pose significant environmental, social, and economic threats, making timely and reliable ignition prediction essential for risk management and decision support. 
 Because wildfire ignitions are rare events—accounting for fewer than 2\% of observations—accurately forecasting where and when they will occur remains challenging. 
-Existing machine learning approaches each capture only part of the problem: standard tabular models handle local terrain and land-cover thresholds well and offer clear 
+Existing machine learning approaches each capture only part of the problem: standard tabular models handle local terrain and fire-weather thresholds well and offer clear 
 explanations, but overlook broader spatial and temporal weather patterns; conversely, deep spatio-temporal models can track regional weather dynamics over time, but often 
 struggle with scarce ignition data and limited interpretability.
 
 To address these limitations, this intermediate report presents the motivation, background, and proposed architecture for a two-stage hybrid wildfire ignition 
 prediction framework. In the first stage, a spatio-temporal Transformer is trained exclusively on normal, fire-free periods to learn expected weather behavior 
 across the landscape. When unusual pre-ignition conditions occur, the model captures these deviations as weather anomaly signals without relying on rare fire labels. 
-In the second stage, these anomaly signals are combined with local topographic and land-cover variables inside a gradient boosting model to estimate wildfire 
+In the second stage, these anomaly signals are combined with local topographic, fire-weather, and historical fire variables inside a gradient boosting model to estimate wildfire 
 ignition probability and explain the main drivers of risk.
 
 The next phase of this work will evaluate the proposed hybrid approach against standalone tabular, deep learning, and anomaly detection baselines using strict 
 chronological validation. The expected outcome is a more accurate, reliable, and transparent wildfire prediction system that helps clarify how unusual regional 
-weather interacts with local terrain and fuel conditions to support better wildfire risk management.
+weather interacts with local terrain and environmental conditions to support better wildfire risk management.
 
 
 
