@@ -15,8 +15,9 @@ surveillance and suppression resources more effectively before fires escalate ou
 \label{sec:context_motivation}
 
 Wildfire ignition is a complex phenomenon governed by the interaction of dynamic meteorological conditions, static landscape characteristics, 
-and human activity. Extended droughts, elevated temperatures, sudden drops in relative humidity, and strong or shifting winds dry out soils and surface fuels 
-and create conditions favorable for ignition and rapid spread. At the same time, local topography—such as elevation, slope, aspect, and terrain roughness—strongly influences how susceptible a specific location is to burning. Human activities, 
+and human activity. Extended droughts, elevated temperatures, sudden drops in relative humidity, and strong or shifting winds dry out soils and 
+surface fuels and create conditions favorable for ignition and rapid spread. At the same time, local topography—such as elevation, slope, aspect, 
+and terrain roughness—strongly influences how susceptible a specific location is to burning. Human activities, 
 whether accidental or intentional, further compound these natural drivers in regions where wildland and human infrastructure intersect.
 
 In recent years, intelligent monitoring and decision support systems have increasingly relied on machine learning to combine heterogeneous 
@@ -25,11 +26,19 @@ estimate wildfire occurrence risk~\cite{miao_forest_fire_2023,cho_anthropogenic_
 difficult due to two fundamental challenges:
 
 \begin{itemize}
-    \item \textbf{Extreme class imbalance:} Active wildfire ignitions are rare events, representing fewer than 2\% of spatio-temporal observations. Models trained directly on fire labels struggle to learn generalizable pre-ignition patterns without overfitting to a limited number of historical events.
-    \item \textbf{A modeling trade-off between context and interpretability:} Standard tabular models excel at capturing sharp local thresholds on terrain and fire-weather variables and provide transparent explanations, but they treat each location and time step largely in isolation—overlooking broader regional weather trajectories and spatial neighborhood dynamics. Conversely, deep spatio-temporal models~\cite{gao_earthformer_2022,zhang_esst_2024} can capture regional weather evolution across space and time, yet they often overfit sparse ignition labels and lack the transparency needed for operational trust.
+    \item \textbf{Extreme class imbalance:} Active wildfire ignitions are rare events, representing fewer than 2\% of spatio-temporal observations. Models 
+    trained directly on fire labels struggle to learn generalizable pre-ignition patterns without overfitting to a limited number of historical events.
+    \item \textbf{A modeling trade-off between context and interpretability:} Standard tabular models excel at capturing sharp local thresholds on terrain and 
+    fire-weather variables and provide transparent explanations, but they treat each location and time step largely in isolation—overlooking broader regional 
+    weather trajectories and spatial neighborhood dynamics. Conversely, deep spatio-temporal models~\cite{gao_earthformer_2022,zhang_esst_2024} can capture 
+    regional weather evolution across space and time, yet they often overfit sparse ignition labels and lack the transparency needed for operational trust.
 \end{itemize}
 
-To bridge this gap, this research investigates a hybrid approach that separates the modeling of normal regional weather dynamics from the prediction of rare wildfire ignitions. Instead of relying solely on scarce ignition labels to train a deep spatio-temporal model, normal weather behavior across the landscape is learned in an unsupervised manner~\cite{xu_anomaly_transformer_2022} so that unusual meteorological departures can be isolated as weather anomaly signals. Combining these regional anomaly signals with local topographic, fire-weather, and historical fire context in an interpretable tabular model offers a promising path toward predictions that are both accurate and understandable for decision-makers.
+To bridge this gap, this research investigates a hybrid approach that separates the modeling of normal regional weather dynamics from the prediction of rare 
+wildfire ignitions. Instead of relying solely on scarce ignition labels to train a deep spatio-temporal model, normal weather behavior across the landscape is 
+learned in an unsupervised manner~\cite{xu_anomaly_transformer_2022} so that unusual meteorological departures can be isolated as weather anomaly signals. 
+Combining these regional anomaly signals with local topographic, fire-weather, and historical fire context in an interpretable tabular model offers a promising 
+path toward predictions that are both accurate and understandable for decision-makers.
 
 \subsection{SUDOE SenForFire}
 \label{subsec:senforfire}
@@ -46,7 +55,9 @@ This thesis is developed within the context of the European Interreg SUDOE \text
 \section{Objectives}
 \label{sec:objectives}
 
-Considering the challenges outlined above, the primary objective of this thesis is to investigate whether combining spatio-temporal weather anomaly detection with interpretable tabular modeling improves wildfire ignition prediction and explainability. To achieve this goal, the following specific objectives are defined:
+Considering the challenges outlined above, the primary objective of this thesis is to investigate whether combining spatio-temporal weather anomaly detection 
+with interpretable tabular modeling improves wildfire ignition prediction and explainability. To achieve this goal, the following specific objectives are 
+defined:
 
 \begin{enumerate}
     \item \textbf{State-of-the-art analysis:} Review existing literature on wildfire occurrence prediction, spatio-temporal modeling, anomaly 

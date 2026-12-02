@@ -1,0 +1,206 @@
+\chapter{Proposed Approach and Work Plan}
+\label{sec:proposed_approach}
+
+Building on the gaps identified in Chapter~\ref{sec:state_of_the_art}, this chapter details the proposed two-stage anomaly-guided hybrid wildfire ignition 
+prediction framework, the dataset and leakage-prevention protocol, the evaluation criteria and baselines, the project work plan, and a risk analysis for 
+the remainder of the thesis.
+
+\section{Problem Definition}
+\label{sec:problem_definition}
+
+We formulate wildfire ignition prediction as a spatio-temporal binary classification problem over a regular spatial grid covering mainland Portugal 
+at $0.1^\circ$ resolution across discrete time steps $t$ (daily and hourly granularity). For each grid cell $c$ and time step $t$, the 
+target $y_{t,c} \in \{0, 1\}$ indicates whether a wildfire ignition occurs in cell $c$ at time $t$. Because wildfire ignitions are rare 
+events—accounting for fewer than 2\% of observations—the learning task is characterized by severe class imbalance, strong spatial and 
+temporal autocorrelation, and sensitivity to post-event data leakage.
+
+The central hypothesis of this thesis is that decomposing the problem into (1) unsupervised spatio-temporal modeling of normal regional weather behavior 
+and (2) supervised tabular fusion of weather anomaly residuals with local static terrain and fire-history context yields better rare-event discrimination, 
+probability calibration, and operational explainability than either paradigm in isolation.
+
+\section{Proposed Methodology}
+\label{sec:proposed_methodology}
+
+The proposed architecture separates regional weather-anomaly extraction from local ignition risk classification across two sequential stages, ensuring 
+that the deep spatio-temporal model does not overfit sparse ignition labels while preserving interpretable local decision rules.
+
+\subsection{Dataset and Variables}
+\label{subsec:dataset_variables}
+
+The framework operates on the multi-source Portugal \texttt{WeatherStore} dataset constructed within the SUDOE SenForFire research 
+line~\cite{pires_development_2024,lopes_using_2025}. It integrates four complementary data groups:
+
+\begin{itemize}
+    \item \textbf{Meteorological and soil variables:} Gridded ERA5-Land time series including air temperature (\texttt{temp}), 
+    dewpoint temperature (\texttt{dewpoint}), relative humidity (\texttt{humidity}), zonal and meridional wind components (\texttt{u10}, \texttt{v10}), 
+    wind speed (\texttt{wind\_speed}), precipitation (\texttt{precip}), surface pressure (\texttt{pressure}), latent and sensible heat fluxes, 
+    soil temperature (\texttt{soil\_temp\_1}), multi-layer soil moisture (\texttt{soil\_moist\_1}--\texttt{3}), and derived vapor pressure 
+    deficit (\texttt{vpd}), alongside daily extremes and multi-day drought/rainfall windows.
+    \item \textbf{Fire Weather Index (FWI) components:} The six standardized Canadian FWI~\cite{vanwagner_fwi_1987} indices 
+    (\texttt{ffmc}, \texttt{dmc}, \texttt{dc}, \texttt{isi}, \texttt{bui}, \texttt{fwi}), serving as physically motivated meteorological proxies 
+    for fuel moisture and fire danger.
+    \item \textbf{Static topographic descriptors:} Cell-level terrain statistics derived from Digital Elevation Models (DEMs), including slope 
+    (\texttt{slope\_mean}, \texttt{slope\_std}, \texttt{slope\_p90}), terrain roughness (\texttt{roughness\_mean}, \texttt{roughness\_std}), and 
+    directional aspect exposure (\texttt{eastness}, \texttt{northness}, \texttt{south\_share}). \textbf{Note that categorical land-cover maps (such as COSc) 
+    are not included in the current pipeline.}
+    \item \textbf{Historical fire and spatiotemporal context:} Georeferenced ignition archives used to derive ground-truth labels, cell and neighborhood 
+    fire priors, recency features (e.g., days since last fire), spatio-temporal Hawkes intensity features, spatial coordinates, and cyclic calendar indicators.
+\end{itemize}
+
+\subsection{Data Preparation and Leakage Prevention}
+\label{subsec:data_prep_leakage}
+
+To ensure realistic operational evaluation and prevent the leakage issues documented in prior work~\cite{lopes_using_2025}, the data pipeline enforces strict 
+chronological splitting: models are trained on historical years (beginning from 2014), validated on a subsequent held-out year, and tested strictly on future 
+unseen fire seasons (2023 onward). All feature scalers (including \texttt{QuantileTransformer} normalization for tabular features and channel-wise 
+standardization for the spatio-temporal weather cube) are fit exclusively on the training partition.
+
+Post-ignition attributes (such as burned area, fire cause, or suppression outcomes) are purged prior to training. For spatio-temporal modeling, each target 
+cell $c$ is paired with its $5 \times 5$ Chebyshev spatial neighborhood patch and a trailing temporal lookback window ($L = 30$ days for daily models or 
+$L = 72$ hours for hourly models), forming structured 5D environmental tensors conditioned on strictly non-leaky static terrain and coordinate context.
+
+\subsection{Stage 1: Self-Supervised Spatio-Temporal Anomaly Detection}
+\label{subsec:stage1_anomaly}
+
+In the first stage, a lightweight \textbf{Factorized Spatio-Temporal Transformer} is trained exclusively on normal, fire-free windows to learn expected 
+weather trajectories conditioned on local terrain and spatial neighborhood context. Rather than applying full joint space-time attention across all tokens, 
+the encoder decouples \textbf{Spatial Multi-Head Self-Attention (S-MSA)} over the $5 \times 5$ neighborhood from \textbf{Temporal Multi-Head Self-Attention 
+(T-MSA)} across the lookback window, keeping memory and compute requirements tractable on a single GPU.
+
+Given a historical weather window, the Transformer predicts the expected target-step weather state $\hat{\mathbf{x}}_{t,c}$ for each meteorological channel. 
+Comparing the prediction against the actual observation $\mathbf{x}_{t,c}$ yields a vector of \textbf{signed, standardized per-channel reconstruction residuals}:
+\begin{equation}
+    \mathbf{z}_{t,c} = \frac{\mathbf{x}_{t,c} - \hat{\mathbf{x}}_{t,c}}{\boldsymbol{\sigma}_{\text{resid}}},
+\end{equation}
+where $\boldsymbol{\sigma}_{\text{resid}}$ is the per-channel residual standard deviation calibrated on normal validation windows. Crucially, preserving 
+the \emph{sign} of $\mathbf{z}_{t,c}$ allows the downstream classifier to distinguish fire-conducive departures (e.g., positive temperature residuals, 
+negative relative humidity residuals, or directional \texttt{u10}/\texttt{v10} wind shifts) from benign anomalies such as unexpected cooling or rainfall.
+
+\subsection{Stage 2: Hybrid Fusion and Ignition Risk Classification}
+\label{subsec:stage2_fusion}
+
+In the second stage, out-of-fold signed weather anomaly residuals $\mathbf{z}_{t,c}$ (and aggregate anomaly scores) from Stage~1 are fused with the local 
+tabular feature vector—comprising DEM topographic descriptors, FWI indices, soil moisture, drought windows, and historical fire/Hawkes priors—inside 
+a \textbf{LightGBM}~\cite{ke_lightgbm_2017} binary classifier. Training LightGBM on out-of-fold Stage~1 residuals ensures that the tabular model never 
+exploits in-sample memorization from the Transformer, while enabling LightGBM to learn sharp non-linear thresholds linking regional atmospheric anomalies 
+with local terrain susceptibility.
+
+\subsection{Two-Tier Explainability Design}
+\label{subsec:explainability_design}
+
+To meet the transparency requirements of wildfire decision support systems, the framework provides explanations at two complementary levels:
+\begin{enumerate}
+    \item \textbf{Physical weather-anomaly attribution:} The signed per-channel residuals $\mathbf{z}_{t,c}$ and their squared percentage shares directly 
+    identify which meteorological variables departed most strongly from normal regional expectations prior to an alert.
+    \item \textbf{Local risk-factor attribution:} Exact \textbf{TreeSHAP}~\cite{lundberg_treeshap_2020} values computed on the Stage~2 LightGBM classifier 
+    quantify how both the Transformer anomaly residuals and local static terrain, FWI, and historical fire features jointly drive the final ignition probability.
+\end{enumerate}
+
+\section{Success Evaluation Criteria and Baselines}
+\label{sec:eval_criteria}
+
+To rigorously test whether the two-stage hybrid design improves predictive skill and interpretability, the proposed framework will be benchmarked against 
+four baseline families under identical chronological splits:
+\begin{itemize}
+    \item \textbf{Standalone tabular baseline:} LightGBM trained solely on the engineered local, FWI, terrain, and fire-history features without Transformer 
+    residuals.
+    \item \textbf{Standalone deep spatio-temporal baseline:} The same Factorized Spatio-Temporal Transformer trained end-to-end directly on binary ignition 
+    labels.
+    \item \textbf{Unsupervised anomaly-scoring baselines:} Raw aggregate anomaly scores from the Stage~1 Transformer ($\text{mean}(\mathbf{z}_{t,c}^2)$) and 
+    flattened sliding-window PyOD outlier detectors~\cite{zhao_xgbod_2018}.
+    \item \textbf{Operational index baseline:} Raw Fire Weather Index (\texttt{fwi}) ranking.
+\end{itemize}
+
+Because accuracy is uninformative under extreme class imbalance, evaluation will prioritize rare-event ranking, operational alerting, and calibration metrics:
+\begin{itemize}
+    \item \textbf{Discrimination and ranking:} Precision-Recall Area Under the Curve (\textbf{PR-AUC}), F1-score, and ROC-AUC.
+    \item \textbf{Operational alert budgets:} Recall at fixed daily top-$k$ alerts ($k \in \{10, 25, 50\}$) and adaptive high-risk budget thresholds 
+    (1\% and 5\% of grid cells), as well as large-fire recall ($\ge 10\,\text{ha}$ and $\ge 100\,\text{ha}$).
+    \item \textbf{Calibration and statistical significance:} Probability calibration (Brier score / reliability curves) and bootstrap confidence 
+    intervals across held-out test seasons.
+\end{itemize}
+
+\section{Planning and Organization}
+\label{sec:planning}
+
+The thesis work is organized across two academic semesters, beginning with the Intermediate Report in January~2027 and concluding with final dissertation 
+submission in June~2027. During Semester~1 (September~2026--January~2027), the focus is on literature review, dataset auditing and leakage analysis, 
+architectural design, and completing the Intermediate Report. During Semester~2 (February--June~2027), the work transitions to implementing the Stage~1 
+and Stage~2 prototypes, running chronological benchmarks and ablations, conducting two-tier explainability validation, and writing the final dissertation. 
+Figure~\ref{fig:gantt_plan} illustrates the schedule across both semesters.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{ganttchart}[
+    hgrid,
+    vgrid,
+    x unit=1.05cm,
+    y unit title=0.6cm,
+    y unit chart=0.52cm,
+    title label font=\bfseries\small,
+    bar label font=\small,
+    group label font=\bfseries\small,
+    bar/.append style={fill=blue!45},
+    bar incomplete/.append style={fill=gray!25},
+    group/.append style={fill=black!70},
+    milestone/.append style={fill=orange!80}
+]{1}{10}
+    \gantttitle{2026}{4} \gantttitle{2027}{6} \\
+    \gantttitle{Sep}{1} \gantttitle{Oct}{1} \gantttitle{Nov}{1} \gantttitle{Dec}{1}
+    \gantttitle{Jan}{1} \gantttitle{Feb}{1} \gantttitle{Mar}{1} \gantttitle{Apr}{1}
+    \gantttitle{May}{1} \gantttitle{Jun}{1} \\
+
+    \ganttgroup{Semester 1: Research \& Proposal}{1}{5} \\
+    \ganttbar{Literature Review \& SOTA}{1}{3} \\
+    \ganttbar{Dataset Audit \& Leakage Checks}{2}{4} \\
+    \ganttbar{Hybrid Architecture Design}{3}{4} \\
+    \ganttbar{Intermediate Report Writing}{4}{5} \\
+    \ganttmilestone{Intermediate Report Submission}{5} \\
+
+    \ganttgroup{Semester 2: Implementation \& Thesis}{6}{10} \\
+    \ganttbar{Stage 1--2 Prototype Implementation}{6}{7} \\
+    \ganttbar{Chronological Runs \& Baselines}{7}{8} \\
+    \ganttbar{Ablations, Calibration \& Two-Tier XAI}{8}{9} \\
+    \ganttbar{Final Dissertation Writing \& Defense}{9}{10} \\
+    \ganttmilestone{Final Thesis Submission}{10}
+\end{ganttchart}%
+}
+\caption{Project timeline and work plan across Semester~1 (Sep~2026--Jan~2027) and Semester~2 (Feb--Jun~2027).}
+\label{fig:gantt_plan}
+\end{figure}
+
+\section{Risk Analysis}
+\label{sec:risk_analysis}
+
+Table~\ref{tab:risk_analysis} summarizes the main technical and project risks identified for the second phase of the thesis, together with their potential 
+impact and planned mitigation strategies.
+
+\begin{table}[H]
+\centering
+\caption{Project and technical risk analysis with mitigation strategies.}
+\label{tab:risk_analysis}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{1.8cm} >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Risk} & \textbf{Severity} & \textbf{Potential Impact} & \textbf{Mitigation Strategy} \\
+\midrule
+Benign weather anomalies trigger false alarms & High & High false-positive rate if unsupervised residuals treat cooling/rain symmetrically & Pass signed 
+per-channel residuals ($\mathbf{z}_{t,c}$) into Stage~2 LightGBM rather than scalar squared scores \\
+Temporal distribution shift across fire seasons & Medium & Degraded test performance on extreme heatwave years & Enforce strict chronological validation, 
+multi-year training, and quantile/robust scaling \\
+Extreme class imbalance ($<2\%$) & High & Unstable gradients in deep baselines and poorly calibrated probabilities & Pretrain Stage~1 strictly on fire-free 
+windows; evaluate with PR-AUC, Top-$k$ budgets, and calibration checks \\
+GPU memory and runtime bottlenecks & Medium & Slow hyperparameter tuning on multi-year hourly cubes & Use factorized S-MSA/T-MSA attention, mixed precision, 
+and cached out-of-fold residual extraction \\
+Lack of categorical land-cover layers (COSc) & Low--Medium & Limited explicit fuel-type separation in local risk & Leverage DEM topography, FWI indices, 
+and historical fire priors; evaluate adding ERA5-Land LAI if needed \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\cleardoublepage
+
+\glsresetall

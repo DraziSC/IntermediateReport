@@ -7,115 +7,82 @@
 
 \bibitem[Cho and Park(2026)]{cho_anthropogenic_wildfire_2026}
 Min~Gyun Cho and Chan Park.
-\newblock Predicting anthropogenic wildfire occurrence using explainable
-  machine learning models: A nationwide case study of {South Korea}.
+\newblock Predicting anthropogenic wildfire occurrence using explainable machine learning models: A nationwide case study of {South Korea}.
 \newblock \emph{Fire}, 9\penalty0 (3):\penalty0 126, 2026.
 \newblock \doi{10.3390/fire9030126}.
 \newblock URL \url{https://www.mdpi.com/2571-6255/9/3/126}.
 
 \bibitem[Das et~al.(2026)Das, Dobre, and Lew]{das_soil_burn_severity_2026}
 Subhankar Das, Mariana Dobre, and Roger Lew.
-\newblock An interpretable remote sensing--machine learning framework for
-  wildfire soil burn severity prediction in the northwestern {United States}.
+\newblock An interpretable remote sensing--machine learning framework for wildfire soil burn severity prediction in the northwestern {United States}.
 \newblock \emph{International Journal of Wildland Fire}, 2026.
 \newblock URL \url{https://research.fs.usda.gov/treesearch/81355}.
 
 \bibitem[Dong et~al.(2022)Dong, Wu, Sun, and Ding]{dong_wildfire_2022}
 H.~Dong, H.~Wu, P.~Sun, and Y.~Ding.
-\newblock Wildfire prediction model based on spatial and temporal
-  characteristics: A case study of a wildfire in {Portugal}'s {Montesinho
-  Natural Park}.
+\newblock Wildfire prediction model based on spatial and temporal characteristics: A case study of a wildfire in {Portugal}'s {Montesinho Natural Park}.
 \newblock \emph{Sustainability}, 14\penalty0 (16):\penalty0 10107, 2022.
 \newblock \doi{10.3390/su141610107}.
 \newblock URL \url{https://www.mdpi.com/2071-1050/14/16/10107}.
 
-\bibitem[Gao et~al.(2022)Gao, Shi, Wang, Zhu, Wang, Li, and
-  Yeung]{gao_earthformer_2022}
-Zhihan Gao, Xingjian Shi, Hao Wang, Yi~Zhu, Yuyang Wang, Mu~Li, and Dit-Yan
-  Yeung.
-\newblock {Earthformer}: Exploring space-time {Transformers} for {Earth} system
-  forecasting.
-\newblock In \emph{Advances in Neural Information Processing Systems
-  ({NeurIPS})}, 2022.
+\bibitem[Gao et~al.(2022)Gao, Shi, Wang, Zhu, Wang, Li, and Yeung]{gao_earthformer_2022}
+Zhihan Gao, Xingjian Shi, Hao Wang, Yi~Zhu, Yuyang Wang, Mu~Li, and Dit-Yan Yeung.
+\newblock {Earthformer}: Exploring space-time {Transformers} for {Earth} system forecasting.
+\newblock In \emph{Advances in Neural Information Processing Systems ({NeurIPS})}, 2022.
 \newblock URL \url{https://arxiv.org/abs/2207.05833}.
 
 \bibitem[Haque and Soliman(2025)]{haque_wsn_fire_2025}
 Ahshanul Haque and H.~Soliman.
-\newblock A {Transformer}-based autoencoder with isolation forest and {XGBoost}
-  for malfunction and intrusion detection in wireless sensor networks for
-  forest fire prediction.
+\newblock A {Transformer}-based autoencoder with isolation forest and {XGBoost} for malfunction and intrusion detection in wireless sensor networks for forest fire prediction.
 \newblock \emph{Future Internet}, 2025.
 
 \bibitem[Hu et~al.(2026)Hu, Chen, Zhang, and Liu]{hu_ship_trajectory_2026}
 Songtao Hu, Liang Chen, Qianyue Zhang, and Wenchao Liu.
-\newblock Feature {Transformer} and {LightGBM} ensemble for ship trajectory
-  recognition using real {AIS} data.
+\newblock Feature {Transformer} and {LightGBM} ensemble for ship trajectory recognition using real {AIS} data.
 \newblock \emph{Electronics}, 15\penalty0 (10):\penalty0 2152, 2026.
 
-\bibitem[Ke et~al.(2017)Ke, Meng, Finley, Wang, Chen, Ma, Ye, and
-  Liu]{ke_lightgbm_2017}
-Guolin Ke, Qi~Meng, Thomas Finley, Taifeng Wang, Wei Chen, Weidong Ma, Qiwei
-  Ye, and Tie-Yan Liu.
+\bibitem[Ke et~al.(2017)Ke, Meng, Finley, Wang, Chen, Ma, Ye, and Liu]{ke_lightgbm_2017}
+Guolin Ke, Qi~Meng, Thomas Finley, Taifeng Wang, Wei Chen, Weidong Ma, Qiwei Ye, and Tie-Yan Liu.
 \newblock {LightGBM}: A highly efficient gradient boosting decision tree.
-\newblock In \emph{Advances in Neural Information Processing Systems
-  ({NeurIPS})}, volume~30, 2017.
+\newblock In \emph{Advances in Neural Information Processing Systems ({NeurIPS})}, volume~30, 2017.
 
-\bibitem[Kondylatos et~al.(2022)Kondylatos, Prapas, Ronco, Papoutsis,
-  Camps-Valls, Piles, Fern{\'a}ndez-Torres, and
-  Carvalhais]{kondylatos_wildfire_2022}
-Spyros Kondylatos, Ioannis Prapas, Michele Ronco, Ioannis Papoutsis, Gustau
-  Camps-Valls, Mar{\'\i}a Piles, Miguel-{\'A}ngel Fern{\'a}ndez-Torres, and
-  Nuno Carvalhais.
+\bibitem[Kondylatos et~al.(2022)Kondylatos, Prapas, Ronco, Papoutsis, Camps-Valls, Piles, Fern{\'a}ndez-Torres, and Carvalhais]{kondylatos_wildfire_2022}
+Spyros Kondylatos, Ioannis Prapas, Michele Ronco, Ioannis Papoutsis, Gustau Camps-Valls, Mar{\'\i}a Piles, Miguel-{\'A}ngel Fern{\'a}ndez-Torres, and Nuno Carvalhais.
 \newblock Wildfire danger prediction and understanding with deep learning.
-\newblock \emph{Geophysical Research Letters}, 49\penalty0 (17):\penalty0
-  e2022GL099368, 2022.
+\newblock \emph{Geophysical Research Letters}, 49\penalty0 (17):\penalty0 e2022GL099368, 2022.
 \newblock \doi{10.1029/2022GL099368}.
 
 \bibitem[Kuruvilla and Vasudevan(2026)]{kuruvilla_residual_tcn_2026}
 Jiss Kuruvilla and Srividhya Vasudevan.
-\newblock Residual stacking with temporal convolutional network and light
-  gradient boosting for air quality index prediction, 2026.
+\newblock Residual stacking with temporal convolutional network and light gradient boosting for air quality index prediction, 2026.
 \newblock ResearchGate.
 
-\bibitem[Labaien et~al.(2023)Labaien, Id{\'e}, Chen, Zugasti, and
-  De~Carlos]{labaien_dfstrans_2023}
-Jokin Labaien, Tsuyoshi Id{\'e}, Pin-Yu Chen, Ekhi Zugasti, and Xabier
-  De~Carlos.
-\newblock Diagnostic spatio-temporal {Transformer} with faithful encoding,
-  2023.
+\bibitem[Labaien et~al.(2023)Labaien, Id{\'e}, Chen, Zugasti, and De~Carlos]{labaien_dfstrans_2023}
+Jokin Labaien, Tsuyoshi Id{\'e}, Pin-Yu Chen, Ekhi Zugasti, and Xabier De~Carlos.
+\newblock Diagnostic spatio-temporal {Transformer} with faithful encoding, 2023.
 \newblock URL \url{https://arxiv.org/abs/2305.17149}.
 
 \bibitem[Lopes(2025)]{lopes_using_2025}
 Jo{\~a}o Miguel~Branquinho Lopes.
 \newblock Using geographic and landscape data for forest fire risk prediction.
-\newblock Master's thesis, Department of Informatics Engineering, Faculty of
-  Sciences and Technology, University of Coimbra, September 2025.
+\newblock Master's thesis, Department of Informatics Engineering, Faculty of Sciences and Technology, University of Coimbra, September 2025.
 
-\bibitem[Lundberg et~al.(2020)Lundberg, Erion, Chen, DeGrave, Prutkin, Nair,
-  Katz, Himmelfarb, Bansal, and Lee]{lundberg_treeshap_2020}
-Scott~M. Lundberg, Gabriel Erion, Hugh Chen, Alex DeGrave, Jordan~M. Prutkin,
-  Bala Nair, Ronit Katz, Jonathan Himmelfarb, Nisha Bansal, and Su-In Lee.
-\newblock From local explanations to global understanding with explainable {AI}
-  for trees.
-\newblock \emph{Nature Machine Intelligence}, 2\penalty0 (1):\penalty0 56--67,
-  2020.
+\bibitem[Lundberg et~al.(2020)Lundberg, Erion, Chen, DeGrave, Prutkin, Nair, Katz, Himmelfarb, Bansal, and Lee]{lundberg_treeshap_2020}
+Scott~M. Lundberg, Gabriel Erion, Hugh Chen, Alex DeGrave, Jordan~M. Prutkin, Bala Nair, Ronit Katz, Jonathan Himmelfarb, Nisha Bansal, and Su-In Lee.
+\newblock From local explanations to global understanding with explainable {AI} for trees.
+\newblock \emph{Nature Machine Intelligence}, 2\penalty0 (1):\penalty0 56--67, 2020.
 
-\bibitem[Manjili et~al.(2026)Manjili, Maghami, Jafarzadeh~Ghoushchi, and
-  Mazlan]{manjili_hybrid_tft_2026}
+\bibitem[Manjili et~al.(2026)Manjili, Maghami, Jafarzadeh~Ghoushchi, and Mazlan]{manjili_hybrid_tft_2026}
 S.~Manjili, M.~R. Maghami, S.~Jafarzadeh~Ghoushchi, and M.~Mazlan.
-\newblock A hybrid temporal fusion {Transformer} and {LightGBM} framework for
-  accurate multi-horizon industrial electricity load forecasting.
+\newblock A hybrid temporal fusion {Transformer} and {LightGBM} framework for accurate multi-horizon industrial electricity load forecasting.
 \newblock \emph{Frontiers in Energy Research}, 2026.
 
 \bibitem[Mchara and Raissi(2026)]{mchara_wtx_cbo_2026}
 Walid Mchara and Monia Raissi.
-\newblock Hybrid wavelet--transformer--{XGBoost} framework optimized via
-  chaotic billiards for accurate lithium-ion battery remaining useful life
-  prediction in electric vehicles.
+\newblock Hybrid wavelet--transformer--{XGBoost} framework optimized via chaotic billiards for accurate lithium-ion battery remaining useful life prediction in electric vehicles.
 \newblock \emph{Clean Energy}, 2026.
 
-\bibitem[Miao et~al.(2023)Miao, Li, Mu, He, Ma, Chen, Wei, and
-  Gao]{miao_forest_fire_2023}
+\bibitem[Miao et~al.(2023)Miao, Li, Mu, He, Ma, Chen, Wei, and Gao]{miao_forest_fire_2023}
 X.~Miao, J.~Li, Y.~Mu, C.~He, Y.~Ma, J.~Chen, W.~Wei, and D.~Gao.
 \newblock Time series forest fire prediction based on improved {Transformer}.
 \newblock \emph{Forests}, 14\penalty0 (8):\penalty0 1596, 2023.
@@ -123,91 +90,63 @@ X.~Miao, J.~Li, Y.~Mu, C.~He, Y.~Ma, J.~Chen, W.~Wei, and D.~Gao.
 
 \bibitem[Nasios(2026)]{nasios_landslide_2026}
 Ioannis Nasios.
-\newblock Multi-modal landslide detection from {Sentinel-1} {SAR} and
-  {Sentinel-2} optical imagery using multi-encoder vision {Transformers} and
-  ensemble learning, 2026.
+\newblock Multi-modal landslide detection from {Sentinel-1} {SAR} and {Sentinel-2} optical imagery using multi-encoder vision {Transformers} and ensemble learning, 2026.
 \newblock URL \url{https://arxiv.org/abs/2604.05959}.
 
 \bibitem[Pires(2024)]{pires_development_2024}
 Nuno Miguel de~Oliveira Pires.
-\newblock Development of an intelligent system for localising and monitoring
-  forest fires.
-\newblock Master's thesis, Department of Informatics Engineering, Faculty of
-  Sciences and Technology, University of Coimbra, September 2024.
+\newblock Development of an intelligent system for localising and monitoring forest fires.
+\newblock Master's thesis, Department of Informatics Engineering, Faculty of Sciences and Technology, University of Coimbra, September 2024.
 
-\bibitem[Prapas et~al.(2023)Prapas, Bountos, Kondylatos, Michail, Camps-Valls,
-  and Papoutsis]{prapas_televit_2023}
-Ioannis Prapas, Nikolaos-Ioannis Bountos, Spyros Kondylatos, Dimitrios Michail,
-  Gustau Camps-Valls, and Ioannis Papoutsis.
-\newblock {TeleViT}: Teleconnection-driven {Transformers} improve subseasonal
-  to seasonal wildfire forecasting.
-\newblock In \emph{Proceedings of the {IEEE/CVF} International Conference on
-  Computer Vision ({ICCV}) Workshops}, 2023.
+\bibitem[Prapas et~al.(2023)Prapas, Bountos, Kondylatos, Michail, Camps-Valls, and Papoutsis]{prapas_televit_2023}
+Ioannis Prapas, Nikolaos-Ioannis Bountos, Spyros Kondylatos, Dimitrios Michail, Gustau Camps-Valls, and Ioannis Papoutsis.
+\newblock {TeleViT}: Teleconnection-driven {Transformers} improve subseasonal to seasonal wildfire forecasting.
+\newblock In \emph{Proceedings of the {IEEE/CVF} International Conference on Computer Vision ({ICCV}) Workshops}, 2023.
 \newblock URL \url{https://arxiv.org/abs/2306.10940}.
 
-\bibitem[Sanjalawe et~al.(2025)Sanjalawe, Fraihat, Al-E'mari, and
-  Makhadmeh]{sanjalawe_tsad_2025}
+\bibitem[Sanjalawe et~al.(2025)Sanjalawe, Fraihat, Al-E'mari, and Makhadmeh]{sanjalawe_tsad_2025}
 Y.~Sanjalawe, S.~Fraihat, S.~Al-E'mari, and S.~N. Makhadmeh.
-\newblock Temporal-spatial anomaly detection in multivariate time series via
-  image encoding and self-supervised learning.
+\newblock Temporal-spatial anomaly detection in multivariate time series via image encoding and self-supervised learning.
 \newblock \emph{Annals of Data Science}, 2025.
 \newblock \doi{10.1007/s40745-025-00665-1}.
-\newblock URL
-  \url{https://link.springer.com/article/10.1007/s40745-025-00665-1}.
+\newblock URL \url{https://link.springer.com/article/10.1007/s40745-025-00665-1}.
 
-\bibitem[Singh et~al.(2023)Singh, Arora, Ganesan, Kumar, Kulkarni, and
-  Joshi]{singh_tabular_transformers_2023}
-Usneek Singh, Piyush Arora, Shamika Ganesan, Mohit Kumar, Siddhant Kulkarni,
-  and Salil~R. Joshi.
-\newblock Comparative analysis of {Transformers} for modeling tabular data: A
-  casestudy using industry scale dataset, 2023.
+\bibitem[Singh et~al.(2023)Singh, Arora, Ganesan, Kumar, Kulkarni, and Joshi]{singh_tabular_transformers_2023}
+Usneek Singh, Piyush Arora, Shamika Ganesan, Mohit Kumar, Siddhant Kulkarni, and Salil~R. Joshi.
+\newblock Comparative analysis of {Transformers} for modeling tabular data: A casestudy using industry scale dataset, 2023.
 \newblock URL \url{https://arxiv.org/abs/2311.14335}.
 
-\bibitem[Sun et~al.(2025)Sun, Scotney, Nie, Zhang, Liu, and
-  Qiu]{sun_astformer_2025}
-Yi~Sun, Bryan~W. Scotney, Xiushan Nie, Shuai Zhang, Xingbo Liu, and Lanting
-  Qiu.
-\newblock {ASTFormer}: A spatio-temporal {Transformer} with dual attention and
-  {CNN} fusion for video anomaly detection.
-\newblock In \emph{2025 International Conference on Cyber-Physical Social
-  Intelligence ({CPSI})}, 2025.
+\bibitem[Sun et~al.(2025)Sun, Scotney, Nie, Zhang, Liu, and Qiu]{sun_astformer_2025}
+Yi~Sun, Bryan~W. Scotney, Xiushan Nie, Shuai Zhang, Xingbo Liu, and Lanting Qiu.
+\newblock {ASTFormer}: A spatio-temporal {Transformer} with dual attention and {CNN} fusion for video anomaly detection.
+\newblock In \emph{2025 International Conference on Cyber-Physical Social Intelligence ({CPSI})}, 2025.
 
 \bibitem[Van~Wagner(1987)]{vanwagner_fwi_1987}
 C.~E. Van~Wagner.
-\newblock Development and structure of the {Canadian} forest fire weather index
-  system.
-\newblock Forestry Technical Report~35, Canadian Forestry Service, Ottawa, ON,
-  Canada, 1987.
+\newblock Development and structure of the {Canadian} forest fire weather index system.
+\newblock Forestry Technical Report~35, Canadian Forestry Service, Ottawa, ON, Canada, 1987.
 
 \bibitem[Xie(2025)]{xie_terrafyre_2025}
 Warren~M. Xie.
-\newblock {TerraFyre}: Spatio-temporal {Transformer} network for proactive
-  wildfire ignition risk forecasting from multispectral satellite imagery,
-  2025.
+\newblock {TerraFyre}: Spatio-temporal {Transformer} network for proactive wildfire ignition risk forecasting from multispectral satellite imagery, 2025.
 \newblock AAAI Workshop on AI for Earth Sciences (AI4ES), OpenReview.
 
 \bibitem[Xu et~al.(2022)Xu, Wu, Wang, and Long]{xu_anomaly_transformer_2022}
 Jiehui Xu, Haixu Wu, Jianmin Wang, and Mingsheng Long.
-\newblock Anomaly {Transformer}: Time series anomaly detection with association
-  discrepancy.
-\newblock In \emph{International Conference on Learning Representations
-  ({ICLR})}, 2022.
+\newblock Anomaly {Transformer}: Time series anomaly detection with association discrepancy.
+\newblock In \emph{International Conference on Learning Representations ({ICLR})}, 2022.
 \newblock URL \url{https://arxiv.org/abs/2110.02642}.
 
-\bibitem[Zhang et~al.(2024)Zhang, Ni, Zhu, Wang, Jiang, Zeng, and
-  Yang]{zhang_esst_2024}
+\bibitem[Zhang et~al.(2024)Zhang, Ni, Zhu, Wang, Jiang, Zeng, and Yang]{zhang_esst_2024}
 Kai Zhang, Wangze Ni, Yudi Zhu, Tao Wang, Wenkai Jiang, Min Zeng, and Zhi Yang.
-\newblock Anomaly detection of sensor arrays of underwater methane remote
-  sensing by explainable sparse spatio-temporal {Transformer}.
+\newblock Anomaly detection of sensor arrays of underwater methane remote sensing by explainable sparse spatio-temporal {Transformer}.
 \newblock \emph{Remote Sensing}, 16\penalty0 (13):\penalty0 2415, 2024.
 \newblock URL \url{https://www.mdpi.com/2072-4292/16/13/2415}.
 
 \bibitem[Zhao and Hryniewicki(2018)]{zhao_xgbod_2018}
 Yue Zhao and Maciej~K. Hryniewicki.
-\newblock {XGBOD}: Improving supervised outlier detection with unsupervised
-  representation learning.
-\newblock In \emph{2018 International Joint Conference on Neural Networks
-  ({IJCNN})}, 2018.
+\newblock {XGBOD}: Improving supervised outlier detection with unsupervised representation learning.
+\newblock In \emph{2018 International Joint Conference on Neural Networks ({IJCNN})}, 2018.
 \newblock URL \url{https://arxiv.org/abs/1912.00290}.
 
 \end{thebibliography}

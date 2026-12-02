@@ -1,6 +1,17 @@
 \chapter{Conclusion}
 \label{sec:conclusion}
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sed efficitur magna, et laoreet elit. Praesent sed nulla est. Cras in sem nec sem posuere hendrerit eget eu ligula. Duis tincidunt, lacus quis sollicitudin porttitor, nibh lorem tempor elit, nec tempus nunc ante id felis.
+Wildfire ignition prediction remains a critical challenge for environmental management and civil protection, particularly in fire-prone regions such as Portugal where climate trends are driving longer and more severe fire seasons. Developing predictive systems that are both accurate under extreme class imbalance and transparent enough for operational decision support is essential for enabling proactive wildfire prevention and resource allocation within initiatives such as the SUDOE SenForFire project.
+
+This intermediate report has established the theoretical, empirical, and architectural foundations for the thesis. Chapter~\ref{sec:introduction} framed the motivation, research objectives, and SenForFire context. Chapter~\ref{sec:background} reviewed the core principles of forest fire management, decision support systems, multi-source environmental data and fire-weather indices, spatio-temporal modeling challenges, and explainable machine learning. Chapter~\ref{sec:state_of_the_art} traced the historical progression from empirical danger indices and statistical models to tabular ensembles, deep spatio-temporal Transformers, unsupervised anomaly detection, and hybrid deep--tabular frameworks, while synthesizing prior SenForFire MSc dissertations to pinpoint the remaining research gap. Building on that analysis, Chapter~\ref{sec:proposed_approach} formulated the proposed two-stage anomaly-guided hybrid methodology—combining a self-supervised Factorized Spatio-Temporal Transformer trained on fire-free weather windows with an explainable LightGBM classifier—alongside a strict leakage-free validation protocol, evaluation baselines, a two-semester work plan, and a risk mitigation strategy.
+
+The next phase of this research (Semester~2, February--June~2027) will focus on executing the experimental plan outlined in Chapter~\ref{sec:proposed_approach}. Specifically, future work will:
+\begin{enumerate}
+    \item Implement and train the Stage~1 Factorized Spatio-Temporal Transformer on historical fire-free periods to extract out-of-fold signed weather anomaly residuals across the $0.1^\circ$ Portugal grid.
+    \item Integrate those residuals with local topographic descriptors, FWI components, and historical fire priors inside the Stage~2 LightGBM classifier under strict chronological train/validation/test splits.
+    \item Conduct comprehensive quantitative benchmarking against standalone LightGBM, standalone Spatio-Temporal Transformer, unsupervised anomaly detection, and raw FWI baselines using PR-AUC, F1-score, operational alert budgets, and probability calibration metrics.
+    \item Perform a two-tier explainability evaluation—combining Transformer residual attributions with exact TreeSHAP explanations—to verify that predicted ignition risks reflect physically meaningful pre-ignition weather anomalies and local landscape susceptibility.
+    \item Consolidate all experimental findings, ablation studies, and operational insights into the final MSc dissertation for submission in June~2027.
+\end{enumerate}
 
 \cleardoublepage

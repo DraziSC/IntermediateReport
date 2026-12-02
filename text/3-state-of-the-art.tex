@@ -1,67 +1,123 @@
 \chapter{State of the Art}
 \label{sec:state_of_the_art}
 
-Wildfire occurrence and risk prediction has progressed through several distinct methodological eras—evolving from empirical fire-danger indices and classical statistical models to tabular machine learning ensembles, deep spatio-temporal architectures, unsupervised anomaly detectors, and hybrid deep--tabular frameworks. This chapter reviews that historical progression, examines prior work conducted within the SUDOE SenForFire project, and synthesizes the remaining research gap addressed by this thesis.
+Wildfire occurrence and risk prediction has progressed through several distinct methodological eras—evolving from empirical fire-danger indices and classical 
+statistical models to tabular machine learning ensembles, deep spatio-temporal architectures, unsupervised anomaly detectors, and hybrid deep--tabular 
+frameworks. This chapter reviews that historical progression, examines prior work conducted within the SUDOE SenForFire project, and synthesizes 
+the remaining research gap addressed by this thesis.
 
 \section{From Empirical Fire-Danger Indices to Statistical Models}
 \label{sec:sota_statistical}
 
-Early operational wildfire forecasting relied primarily on deterministic, physically motivated fire-danger rating systems rather than data-driven learning. The most widely adopted example is the Canadian Forest Fire Weather Index (FWI) System~\cite{vanwagner_fwi_1987}, which estimates fuel dryness and potential fire behavior from daily meteorological observations. While empirical indices remain valuable operational baselines, they rely on fixed mathematical formulations that cannot easily adapt to local landscape heterogeneity, non-linear weather--terrain interactions, or historical fire recurrence patterns.
+Early operational wildfire forecasting relied primarily on deterministic, physically motivated fire-danger rating systems rather than data-driven learning. 
+The most widely adopted example is the Canadian Forest Fire Weather Index (FWI) System~\cite{vanwagner_fwi_1987}, which estimates fuel dryness and potential 
+fire behavior from daily meteorological observations. While empirical indices remain valuable operational baselines, they rely on fixed mathematical 
+formulations that cannot easily adapt to local landscape heterogeneity, non-linear weather--terrain interactions, or historical fire recurrence patterns.
 
-To model ignition likelihood probabilistically, subsequent research turned to classical statistical methods, including Logistic Regression, Generalized Linear Models (GLMs), and point-process formulations such as Spatio-Temporal Hawkes Processes. These statistical approaches offered transparent parameter estimates and a principled treatment of temporal clustering and spatial contagion. However, their reliance on restrictive parametric assumptions and linear or additive relationships limited their predictive accuracy as larger, multi-source environmental datasets became available.
+To model ignition likelihood probabilistically, subsequent research turned to classical statistical methods, including Logistic Regression, Generalized 
+Linear Models (GLMs), and point-process formulations such as Spatio-Temporal Hawkes Processes. These statistical approaches offered transparent parameter 
+estimates and a principled treatment of temporal clustering and spatial contagion. However, their reliance on restrictive parametric assumptions and linear 
+or additive relationships limited their predictive accuracy as larger, multi-source environmental datasets became available.
 
 \section{Classical Machine Learning and Tabular Ensembles}
 \label{sec:sota_tabular}
 
-With the growing availability of gridded meteorological reanalyses, satellite-derived Digital Elevation Models (DEMs), and georeferenced fire archives, wildfire research shifted toward supervised machine learning—particularly tree-based ensembles such as Random Forests (RF), XGBoost, and LightGBM, alongside shallow Artificial Neural Networks (ANNs). Unlike classical statistical models, tabular ML ensembles naturally capture complex non-linear thresholds across heterogeneous features without requiring explicit physical equations.
+With the growing availability of gridded meteorological reanalyses, satellite-derived Digital Elevation Models (DEMs), and georeferenced fire archives, 
+wildfire research shifted toward supervised machine learning—particularly tree-based ensembles such as Random Forests (RF), XGBoost, and LightGBM, 
+alongside shallow Artificial Neural Networks (ANNs). Unlike classical statistical models, tabular ML ensembles naturally capture complex non-linear 
+thresholds across heterogeneous features without requiring explicit physical equations.
 
 Recent wildfire studies continue to demonstrate the strength of tabular ensembles when combining meteorological, topographic, and anthropogenic predictors. For example, \citet{dong_wildfire_2022} incorporated spatial and temporal characteristics into predictive modeling for Portugal's Montesinho Natural Park, highlighting the importance of capturing both seasonal dynamics and local environmental context. Similarly, \citet{cho_anthropogenic_wildfire_2026} applied explainable stacking ensembles (combining Random Forest, XGBoost, LightGBM, and Extra Trees with SHAP attribution) to nationwide anthropogenic wildfire occurrence in South Korea, while \citet{das_soil_burn_severity_2026} benchmarked RF, XGBoost, and LightGBM for interpretable wildfire soil burn severity prediction using pre-fire remote-sensing and climate predictors.
 
-Despite their strong performance and compatibility with post-hoc explainability methods, tabular models face a structural limitation: they operate on flat feature vectors. Capturing temporal evolution or regional spatial context requires manual feature engineering (such as fixed rolling windows or spatial neighborhood aggregates), which can discard fine-grained spatio-temporal structure. Even when Transformer architectures have been evaluated directly on tabular datasets~\cite{singh_tabular_transformers_2023}, gradient boosted decision trees remain highly competitive on structured environmental features.
+Despite their strong performance and compatibility with post-hoc explainability methods, tabular models face a structural limitation: they operate on flat 
+feature vectors. Capturing temporal evolution or regional spatial context requires manual feature engineering (such as fixed rolling windows or spatial 
+neighborhood aggregates), which can discard fine-grained spatio-temporal structure. Even when Transformer architectures have been evaluated directly on 
+tabular datasets~\cite{singh_tabular_transformers_2023}, gradient boosted decision trees remain highly competitive on structured environmental features.
 
 \section{Deep Learning and Spatio-Temporal Transformers}
 \label{sec:sota_dl_st}
 
-To overcome the limitations of manual feature engineering on grids and sequences, researchers increasingly adopted deep learning architectures—including Convolutional Neural Networks (CNNs) for spatial patterns, Recurrent Neural Networks (RNNs) and Long Short-Term Memory (LSTM) networks for temporal sequences, and more recently Transformer-based models. By replacing recurrence with self-attention, Transformers can model long-range temporal dependencies and multi-scale spatial interactions simultaneously.
+To overcome the limitations of manual feature engineering on grids and sequences, researchers increasingly adopted deep learning architectures—including 
+Convolutional Neural Networks (CNNs) for spatial patterns, Recurrent Neural Networks (RNNs) and Long Short-Term Memory (LSTM) networks for temporal sequences, 
+and more recently Transformer-based models. By replacing recurrence with self-attention, Transformers can model long-range temporal dependencies and multi-scale 
+spatial interactions simultaneously.
 
-In the wildfire domain, \citet{kondylatos_wildfire_2022} demonstrated that spatio-temporal deep learning (ConvLSTM) trained on a multi-source daily data cube significantly outperformed Random Forest and fire-weather baselines (achieving a test AUC of 0.926), while using explainable AI to distinguish dryness-driven from wind-driven fire regimes. Extending attention-based modeling to wildfire forecasting, \citet{miao_forest_fire_2023} proposed an improved Transformer for time-series forest fire prediction, \citet{prapas_televit_2023} introduced TeleViT, a multi-scale Transformer combining local fire drivers with global climate fields for subseasonal-to-seasonal forecasting, and \citet{xie_terrafyre_2025} proposed TerraFyre, pairing a Vision Transformer spatial encoder with temporal self-attention for short-horizon ignition risk forecasting from multispectral satellite sequences. In broader Earth-system forecasting, \citet{gao_earthformer_2022} introduced Earthformer, a space-time Transformer using factorized cuboid attention to model complex 3D spatio-temporal environmental trajectories efficiently.
+In the wildfire domain, \citet{kondylatos_wildfire_2022} demonstrated that spatio-temporal deep learning (ConvLSTM) trained on a multi-source daily data cube 
+significantly outperformed Random Forest and fire-weather baselines (achieving a test AUC of 0.926), while using explainable AI to distinguish dryness-driven 
+from wind-driven fire regimes. Extending attention-based modeling to wildfire forecasting, \citet{miao_forest_fire_2023} proposed an improved Transformer for 
+time-series forest fire prediction, \citet{prapas_televit_2023} introduced TeleViT, a multi-scale Transformer combining local fire drivers with global climate 
+fields for subseasonal-to-seasonal forecasting, and \citet{xie_terrafyre_2025} proposed TerraFyre, pairing a Vision Transformer spatial encoder with temporal 
+self-attention for short-horizon ignition risk forecasting from multispectral satellite sequences. In broader Earth-system 
+forecasting, \citet{gao_earthformer_2022} introduced Earthformer, a space-time Transformer using factorized cuboid attention to model complex 3D 
+spatio-temporal environmental trajectories efficiently.
 
-Nevertheless, applying supervised deep spatio-temporal models directly to wildfire ignition prediction remains challenging. Because active ignition events account for a tiny fraction of all spatio-temporal observations, end-to-end supervised Transformers are prone to overfitting scarce positive labels. Moreover, deep attention weights do not automatically provide the straightforward, variable-level operational interpretability expected in wildfire decision support systems.
+Nevertheless, applying supervised deep spatio-temporal models directly to wildfire ignition prediction remains challenging. Because active ignition events 
+account for a tiny fraction of all spatio-temporal observations, end-to-end supervised Transformers are prone to overfitting scarce positive labels. 
+Moreover, deep attention weights do not automatically provide the straightforward, variable-level operational interpretability expected in wildfire 
+decision support systems.
 
 \section{Unsupervised and Spatio-Temporal Anomaly Detection}
 \label{sec:sota_anomaly}
 
-To reduce reliance on scarce labeled anomaly events, a parallel line of research has focused on unsupervised and self-supervised anomaly detection—learning representations of normal system behavior and flagging deviations as anomalies. For multivariate time series, \citet{xu_anomaly_transformer_2022} introduced the Anomaly Transformer, using association discrepancy to distinguish rare temporal anomalies from normal sequential dynamics without requiring anomaly labels during training. Similarly, \citet{sanjalawe_tsad_2025} combined image encoding with self-supervised learning to capture temporal-spatial anomalies in multivariate environmental and sensor time series.
+To reduce reliance on scarce labeled anomaly events, a parallel line of research has focused on unsupervised and self-supervised anomaly detection—learning 
+representations of normal system behavior and flagging deviations as anomalies. For multivariate time series, \citet{xu_anomaly_transformer_2022} introduced 
+the Anomaly Transformer, using association discrepancy to distinguish rare temporal anomalies from normal sequential dynamics without requiring anomaly 
+labels during training. Similarly, \citet{sanjalawe_tsad_2025} combined image encoding with self-supervised learning to capture temporal-spatial anomalies 
+in multivariate environmental and sensor time series.
 
-Extending this paradigm to explicit spatio-temporal grids, \citet{zhang_esst_2024} proposed the Explainable Sparse Spatio-Temporal Transformer (ESST) for remote-sensing sensor arrays, demonstrating that sparse reconstruction residuals can isolate localized environmental plumes while preserving per-variable residual interpretability. In related diagnostic and video domains, \citet{labaien_dfstrans_2023} explored faithful spatio-temporal Transformer encodings for anomaly diagnosis, and \citet{sun_astformer_2025} combined dual spatial--temporal attention with CNN fusion (ASTFormer) for spatio-temporal anomaly detection. Within forest fire monitoring specifically, \citet{haque_wsn_fire_2025} paired a Transformer-based autoencoder with Isolation Forest and XGBoost to detect anomalies in Wireless Sensor Networks deployed for fire prediction.
+Extending this paradigm to explicit spatio-temporal grids, \citet{zhang_esst_2024} proposed the Explainable Sparse Spatio-Temporal Transformer (ESST) for 
+remote-sensing sensor arrays, demonstrating that sparse reconstruction residuals can isolate localized environmental plumes while preserving per-variable 
+residual interpretability. In related diagnostic and video domains, \citet{labaien_dfstrans_2023} explored faithful spatio-temporal Transformer encodings 
+for anomaly diagnosis, and \citet{sun_astformer_2025} combined dual spatial--temporal attention with CNN fusion (ASTFormer) for spatio-temporal anomaly 
+detection. Within forest fire monitoring specifically, \citet{haque_wsn_fire_2025} paired a Transformer-based autoencoder with Isolation Forest and XGBoost 
+to detect anomalies in Wireless Sensor Networks deployed for fire prediction.
 
-While unsupervised spatio-temporal reconstruction isolates unusual weather or sensor departures without relying on rare fire labels, pure anomaly scores treat all large deviations symmetrically. Without local terrain and domain context, an unsupervised detector cannot easily distinguish benign meteorological shifts from genuinely fire-conducive conditions.
+While unsupervised spatio-temporal reconstruction isolates unusual weather or sensor departures without relying on rare fire labels, pure anomaly scores 
+treat all large deviations symmetrically. Without local terrain and domain context, an unsupervised detector cannot easily distinguish benign meteorological 
+shifts from genuinely fire-conducive conditions.
 
 \section{Hybrid Deep--Tabular Frameworks}
 \label{sec:sota_hybrid}
 
-A promising recent trend across applied machine learning is to combine the representation power of deep or unsupervised models with the calibration, tabular precision, and interpretability of gradient boosted decision trees. An early milestone in this direction was XGBOD~\cite{zhao_xgbod_2018}, which showed that feeding unsupervised outlier representations into a supervised gradient boosted classifier substantially improves rare-event detection over either approach alone.
+A promising recent trend across applied machine learning is to combine the representation power of deep or unsupervised models with the calibration, 
+tabular precision, and interpretability of gradient boosted decision trees. An early milestone in this direction was XGBOD~\cite{zhao_xgbod_2018}, 
+which showed that feeding unsupervised outlier representations into a supervised gradient boosted classifier substantially improves rare-event detection 
+over either approach alone.
 
 More recently, hybrid Transformer--GBDT architectures have achieved strong results across several environmental and engineering forecasting tasks:
 \begin{itemize}
-    \item \textbf{Natural hazards and environmental forecasting:} \citet{nasios_landslide_2026} fused multi-encoder Vision Transformer representations with ensemble tree learning for multi-modal landslide detection, while \citet{kuruvilla_residual_tcn_2026} stacked deep temporal convolutional residuals with LightGBM for air quality prediction.
-    \item \textbf{Energy and industrial time series:} \citet{manjili_hybrid_tft_2026} combined a Temporal Fusion Transformer with LightGBM for multi-horizon load forecasting, and \citet{mchara_wtx_cbo_2026} integrated wavelet--Transformer features with XGBoost for battery life prediction.
-    \item \textbf{Trajectory classification:} \citet{hu_ship_trajectory_2026} demonstrated that passing deep Transformer sequence embeddings alongside handcrafted domain features into a LightGBM classifier with SHAP explanations outperformed standalone deep and tabular baselines.
+    \item \textbf{Natural hazards and environmental forecasting:} \citet{nasios_landslide_2026} fused multi-encoder Vision Transformer representations 
+    with ensemble tree learning for multi-modal landslide detection, while \citet{kuruvilla_residual_tcn_2026} stacked deep temporal convolutional residuals 
+    with LightGBM for air quality prediction.
+    \item \textbf{Energy and industrial time series:} \citet{manjili_hybrid_tft_2026} combined a Temporal Fusion Transformer with LightGBM for multi-horizon 
+    load forecasting, and \citet{mchara_wtx_cbo_2026} integrated wavelet--Transformer features with XGBoost for battery life prediction.
+    \item \textbf{Trajectory classification:} \citet{hu_ship_trajectory_2026} demonstrated that passing deep Transformer sequence embeddings alongside 
+    handcrafted domain features into a LightGBM classifier with SHAP explanations outperformed standalone deep and tabular baselines.
 \end{itemize}
 
-Despite their success in adjacent domains, hybrid frameworks that pass signed, self-supervised spatio-temporal weather reconstruction residuals into an explainable GBDT classifier remain largely unexplored for regional wildfire ignition prediction.
+Despite their success in adjacent domains, hybrid frameworks that pass signed, self-supervised spatio-temporal weather reconstruction residuals into an 
+explainable GBDT classifier remain largely unexplored for regional wildfire ignition prediction.
 
 \section{SenForFire Previous Work}
 \label{sec:sota_senforfire}
 
-Within the European Interreg SUDOE SenForFire project at the University of Coimbra, two recent MSc dissertations directly inform the dataset design and baseline methodology of this thesis. \citet{pires_development_2024} established a multi-source Portuguese wildfire dataset combining historical fire occurrences, meteorological variables, FWI components, and static topographic descriptors, demonstrating that tree-based models (such as Random Forests) integrated with temporal weather windows can generate informative wildfire occurrence probability maps.
+Within the European Interreg SUDOE SenForFire project at the University of Coimbra, two recent MSc dissertations directly inform the dataset design and 
+baseline methodology of this thesis. \citet{pires_development_2024} established a multi-source Portuguese wildfire dataset combining historical fire 
+occurrences, meteorological variables, FWI components, and static topographic descriptors, demonstrating that tree-based models (such as Random Forests) 
+integrated with temporal weather windows can generate informative wildfire occurrence probability maps.
 
-Building on that foundation, \citet{lopes_using_2025} investigated geographic and landscape data alongside meteorological variables across multiple spatial resolutions using Random Forest and XGBoost. Notably, \citet{lopes_using_2025} examined temporal aggregation windows and identified critical data-leakage pitfalls—showing how post-event or improperly aligned features can artificially inflate validation performance, and underscoring the necessity of strict chronological validation and leakage-free feature engineering. Both works relied on tabular models with manually aggregated temporal windows, leaving open the question of whether learned spatio-temporal weather representations can further improve ignition prediction and explainability.
+Building on that foundation, \citet{lopes_using_2025} investigated geographic and landscape data alongside meteorological variables across multiple 
+spatial resolutions using Random Forest and XGBoost. Notably, \citet{lopes_using_2025} examined temporal aggregation windows and identified critical 
+data-leakage pitfalls—showing how post-event or improperly aligned features can artificially inflate validation performance, and underscoring the 
+necessity of strict chronological validation and leakage-free feature engineering. Both works relied on tabular models with manually aggregated 
+temporal windows, leaving open the question of whether learned spatio-temporal weather representations can further improve ignition prediction and 
+explainability.
 
 \section{Comparative Summary and Identified Gap}
 \label{sec:sota_summary}
 
-Table~\ref{tab:sota_comparison} summarizes representative studies across the eras reviewed in this chapter, contrasting their modeling paradigms, data modalities, interpretability, and primary limitations.
+Table~\ref{tab:sota_comparison} summarizes representative studies across the eras reviewed in this chapter, contrasting their modeling paradigms, 
+data modalities, interpretability, and primary limitations.
 
 \begin{table}[H]
 \centering
@@ -92,7 +148,9 @@ Table~\ref{tab:sota_comparison} summarizes representative studies across the era
 \end{tabularx}
 \end{table}
 
-To provide quantitative context, Tables~\ref{tab:sota_wildfire_results} and~\ref{tab:sota_hybrid_results} summarize the reported performance of representative wildfire prediction studies and cross-domain hybrid/anomaly frameworks, respectively. Because each study evaluates on different datasets, class balances, spatial resolutions, and validation protocols, metrics are reported as published on each benchmark rather than for direct cross-paper ranking.
+To provide quantitative context, Tables~\ref{tab:sota_wildfire_results} and~\ref{tab:sota_hybrid_results} summarize the reported performance of representative 
+wildfire prediction studies and cross-domain hybrid/anomaly frameworks, respectively. Because each study evaluates on different datasets, class balances, 
+spatial resolutions, and validation protocols, metrics are reported as published on each benchmark rather than for direct cross-paper ranking.
 
 \begin{table}[H]
 \centering
@@ -139,7 +197,11 @@ To provide quantitative context, Tables~\ref{tab:sota_wildfire_results} and~\ref
 \end{tabularx}
 \end{table}
 
-Taken together, the literature reveals a clear methodological gap. Tabular ensembles offer strong local calibration, leakage control, and exact Shapley explanations, but miss continuous spatio-temporal atmospheric dynamics. Conversely, spatio-temporal Transformers capture regional weather trajectories and can isolate meteorological departures via self-supervised reconstruction, yet struggle when trained directly on sparse ignition labels or interpreted without local terrain context. Bridging these two paradigms—by extracting signed weather anomaly signals from normal spatio-temporal dynamics and fusing them with local environmental features in an explainable tabular classifier—forms the core focus of the methodology proposed in Chapter~4.
+Taken together, the literature reveals a clear methodological gap. Tabular ensembles offer strong local calibration, leakage control, and exact Shapley 
+explanations, but miss continuous spatio-temporal atmospheric dynamics. Conversely, spatio-temporal Transformers capture regional weather trajectories 
+and can isolate meteorological departures via self-supervised reconstruction, yet struggle when trained directly on sparse ignition labels or interpreted 
+without local terrain context. Bridging these two paradigms—by extracting signed weather anomaly signals from normal spatio-temporal dynamics and fusing 
+them with local environmental features in an explainable tabular classifier—forms the core focus of the methodology proposed in Chapter~4.
 
 \cleardoublepage
 

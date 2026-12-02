@@ -21,7 +21,18 @@
 \contentsline {section}{\numberline {3.5}Hybrid Deep--Tabular Frameworks}{14}{section.3.5}%
 \contentsline {section}{\numberline {3.6}SenForFire Previous Work}{14}{section.3.6}%
 \contentsline {section}{\numberline {3.7}Comparative Summary and Identified Gap}{15}{section.3.7}%
-\contentsline {chapter}{\numberline {4}Conclusion}{19}{chapter.4}%
-\contentsline {chapter}{References}{21}{chapter*.13}%
-\contentsline {chapter}{Appendix \numberline {A}Title for the first appendix}{27}{appendix.1.A}%
-\contentsline {chapter}{Appendix \numberline {B}Title for the second appendix}{29}{appendix.1.B}%
+\contentsline {chapter}{\numberline {4}Proposed Approach and Work Plan}{19}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Problem Definition}{19}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Proposed Methodology}{19}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Dataset and Variables}{20}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Data Preparation and Leakage Prevention}{20}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Stage 1: Self-Supervised Spatio-Temporal Anomaly Detection}{21}{subsection.4.2.3}%
+\contentsline {subsection}{\numberline {4.2.4}Stage 2: Hybrid Fusion and Ignition Risk Classification}{21}{subsection.4.2.4}%
+\contentsline {subsection}{\numberline {4.2.5}Two-Tier Explainability Design}{21}{subsection.4.2.5}%
+\contentsline {section}{\numberline {4.3}Success Evaluation Criteria and Baselines}{22}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Planning and Organization}{22}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Risk Analysis}{23}{section.4.5}%
+\contentsline {chapter}{\numberline {5}Conclusion}{25}{chapter.5}%
+\contentsline {chapter}{References}{27}{chapter*.15}%
+\contentsline {chapter}{Appendix \numberline {A}Title for the first appendix}{33}{appendix.1.A}%
+\contentsline {chapter}{Appendix \numberline {B}Title for the second appendix}{35}{appendix.1.B}%
