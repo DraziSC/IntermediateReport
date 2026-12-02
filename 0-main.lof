@@ -1,9 +1,14 @@
 \babel@toc {english}{}\relax 
 \addvspace {10\p@ }
+\contentsline {figure}{\numberline {1.1}{\ignorespaces Annual rural fire occurrences and total burned area in mainland Portugal from 2006 to 2024. Source: Instituto da Conserva{\c {c}}{\~a}o da Natureza e das Florestas (ICNF)~\citep {icnf_estatisticas_2024}.}}{1}{figure.caption.9}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Structure of the Canadian Forest Fire Weather Index (FWI) System~\citep {vanwagner_fwi_1987}.}}{7}{figure.caption.10}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\addvspace {10\p@ }
-\contentsline {figure}{\numberline {4.1}{\ignorespaces Project timeline and work plan across Semester~1 (Sep~2026--Jan~2027) and Semester~2 (Feb--Jun~2027).}}{23}{figure.caption.12}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Proposed two-stage anomaly-guided hybrid wildfire ignition prediction and two-tier explainability architecture.}}{20}{figure.caption.14}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Leakage-free chronological data splitting (a) and $5\times 5$ spatial neighborhood patch with trailing lookback window $L$ centered on target cell $c$ (b).}}{21}{figure.caption.15}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Year-blocked out-of-fold (OOF) residual generation preventing cross-stage leakage between Stage~1 (trained on fire-free $y=0$ windows) and Stage~2 LightGBM.}}{22}{figure.caption.17}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Project timeline and work plan across Semester~1 (Sep~2026--Jan~2027) and Semester~2 (Feb--Jun~2027).}}{24}{figure.caption.18}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }

@@ -53,10 +53,68 @@ modalities commonly used in wildfire prediction include:
 \end{itemize}
 
 In addition to raw meteorological measurements, operational wildfire agencies widely rely on standardized danger indices, most notably the 
-\textbf{Canadian Forest Fire Weather Index (FWI) System}~\cite{vanwagner_fwi_1987}. The FWI system transforms daily weather observations 
+\textbf{Canadian Forest Fire Weather Index (FWI) System}~\cite{vanwagner_fwi_1987}. As illustrated in Figure~\ref{fig:fwi_structure}, the FWI system transforms daily weather observations 
 (temperature, relative humidity, wind speed, and 24-hour precipitation) into six physically motivated components: three fuel moisture codes—the Fine 
 Fuel Moisture Code (FFMC), Duff Moisture Code (DMC), and Drought Code (DC)—and three fire behavior indices—the Initial Spread Index (ISI), Buildup Index 
 (BUI), and the overall Fire Weather Index (FWI). These indices serve as established meteorological proxies for fuel dryness and potential fire intensity.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.95\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.75cm and 1.1cm,
+    box/.style={draw, rounded corners=3pt, align=center, font=\small, inner sep=5pt, minimum height=0.95cm, fill=white},
+    weather/.style={box, fill=cyan!10, draw=cyan!55!black, text width=2.5cm},
+    moisture/.style={box, fill=yellow!15, draw=orange!65!black, text width=2.7cm},
+    behavior/.style={box, fill=orange!15, draw=orange!75!black, text width=2.7cm},
+    finalbox/.style={box, fill=red!14, draw=red!65!black, text width=2.8cm},
+    arrow/.style={-{Stealth[length=2.2mm]}, thick, draw=black!75}
+]
+    % Row 1: Weather Inputs
+    \node[weather] (temp) {Temperature ($T$)};
+    \node[weather, right=0.6cm of temp] (rh) {Relative Humidity\\($RH$)};
+    \node[weather, right=0.6cm of rh] (wind) {Wind Speed\\($W$)};
+    \node[weather, right=0.6cm of wind] (rain) {24\,h Rain\\($R$)};
+
+    % Row 2: Fuel Moisture Codes
+    \node[moisture, below=1.2cm of temp, xshift=1.4cm] (ffmc) {\textbf{FFMC}\\Fine Fuel Moisture};
+    \node[moisture, below=1.2cm of rh, xshift=1.55cm] (dmc) {\textbf{DMC}\\Duff Moisture};
+    \node[moisture, below=1.2cm of rain, xshift=-1.4cm] (dc) {\textbf{DC}\\Drought Code};
+
+    % Row 3: Fire Behavior Indices
+    \node[behavior, below=1.15cm of ffmc, xshift=0.9cm] (isi) {\textbf{ISI}\\Initial Spread Index};
+    \node[behavior, below=1.15cm of dmc, xshift=1.4cm] (bui) {\textbf{BUI}\\Buildup Index};
+
+    % Row 4: Final FWI
+    \node[finalbox, below=1.1cm of isi, xshift=2.2cm] (fwi) {\textbf{FWI}\\Fire Weather Index};
+
+    % Weather -> Moisture arrows
+    \draw[arrow] (temp.south) -- (ffmc.north west);
+    \draw[arrow] (rh.south) -- (ffmc.north);
+    \draw[arrow] (wind.south) -- (ffmc.north east);
+    \draw[arrow] (rain.south) -- (ffmc.north east);
+
+    \draw[arrow] (temp.south) -- (dmc.north west);
+    \draw[arrow] (rh.south) -- (dmc.north);
+    \draw[arrow] (rain.south) -- (dmc.north east);
+
+    \draw[arrow] (temp.south) -- (dc.north west);
+    \draw[arrow] (rain.south) -- (dc.north);
+
+    % Moisture + Wind -> Behavior arrows
+    \draw[arrow] (ffmc.south) -- (isi.north);
+    \draw[arrow] (wind.south) to[out=-115, in=55] (isi.east);
+    \draw[arrow] (dmc.south) -- (bui.north west);
+    \draw[arrow] (dc.south) -- (bui.north east);
+
+    % Behavior -> Final FWI
+    \draw[arrow] (isi.south) -- (fwi.north west);
+    \draw[arrow] (bui.south) -- (fwi.north east);
+\end{tikzpicture}%
+}
+\caption{Structure of the Canadian Forest Fire Weather Index (FWI) System~\cite{vanwagner_fwi_1987}.}
+\label{fig:fwi_structure}
+\end{figure}
 
 \section{Spatial and Temporal Wildfire Prediction}
 \label{sec:spatiotemporal_prediction}

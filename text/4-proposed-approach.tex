@@ -21,8 +21,60 @@ probability calibration, and operational explainability than either paradigm in 
 \section{Proposed Methodology}
 \label{sec:proposed_methodology}
 
-The proposed architecture separates regional weather-anomaly extraction from local ignition risk classification across two sequential stages, ensuring 
+The proposed architecture (illustrated in Figure~\ref{fig:hybrid_architecture}) separates regional weather-anomaly extraction from local ignition risk classification across two sequential stages, ensuring 
 that the deep spatio-temporal model does not overfit sparse ignition labels while preserving interpretable local decision rules.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.85cm and 1.1cm,
+    box/.style={draw, rounded corners=4pt, align=center, font=\small, inner sep=6pt, minimum height=1.15cm, fill=white},
+    inputbox/.style={box, fill=gray!10, draw=gray!60, text width=3.2cm},
+    stage1box/.style={box, fill=blue!7, draw=blue!55!black, text width=3.3cm},
+    stage2box/.style={box, fill=orange!10, draw=orange!65!black, text width=3.2cm},
+    outbox/.style={box, fill=green!8, draw=green!50!black, text width=3.2cm},
+    xaibox/.style={box, fill=purple!7, draw=purple!55!black, text width=3.4cm},
+    arrow/.style={-{Stealth[length=2.4mm]}, thick, draw=black!75},
+    dashedarrow/.style={-{Stealth[length=2.4mm]}, thick, dashed, draw=purple!65!black}
+]
+    % Inputs
+    \node[inputbox] (cube) {\textbf{Spatio-Temporal Input}\\$5\times5 \times L$ Weather Cube\\+ DEM Terrain Context};
+    \node[inputbox, below=1.65cm of cube] (local) {\textbf{Local Tabular Features}\\DEM Topography, FWI,\\Soil/Drought, Fire Priors};
+
+    % Stage 1
+    \node[stage1box, right=1.1cm of cube] (st) {\textbf{Factorized ST-Transformer}\\S-MSA + T-MSA\\(Trained on Fire-Free Windows)};
+    \node[stage1box, right=1.0cm of st] (resid) {\textbf{Signed Residuals}\\$\mathbf{z}_{t,c} = \frac{\mathbf{x}_{t,c} - \hat{\mathbf{x}}_{t,c}}{\boldsymbol{\sigma}_{\text{resid}}}$\\(Out-of-Fold)};
+
+    % Stage 2
+    \node[stage2box, right=1.1cm of local] (fusion) {\textbf{Feature Fusion}\\Out-of-Fold $\mathbf{z}_{t,c}$\\+ Local Features};
+    \node[stage2box, right=1.0cm of fusion] (lgbm) {\textbf{LightGBM Classifier}\\Non-linear Thresholds\\\& Probability Calibration};
+
+    % Outputs & XAI
+    \node[outbox, right=1.0cm of lgbm] (prob) {\textbf{Ignition Risk Output}\\Calibrated Probability $\hat{y}_{t,c}$};
+    \node[xaibox, above=0.75cm of prob] (xai1) {\textbf{Tier 1 XAI:}\\Physical Weather-Anomaly\\Residual Attribution};
+    \node[xaibox, below=0.65cm of prob] (xai2) {\textbf{Tier 2 XAI:}\\Exact TreeSHAP\\Feature Contributions};
+
+    % Arrows
+    \draw[arrow] (cube) -- (st);
+    \draw[arrow] (st) -- node[above, font=\scriptsize] {$\hat{\mathbf{x}}_{t,c}$} (resid);
+    \draw[arrow] (resid.south) -- ++(0,-0.45) -| (fusion.north);
+    \draw[arrow] (local) -- (fusion);
+    \draw[arrow] (fusion) -- (lgbm);
+    \draw[arrow] (lgbm) -- (prob);
+
+    % XAI Arrows
+    \draw[dashedarrow] (resid.east) -- (xai1.west);
+    \draw[dashedarrow] (lgbm.south east) |- (xai2.west);
+
+    % Stage Group Frames
+    \node[draw=blue!55!black, dashed, rounded corners=6pt, inner sep=8pt, fit=(st) (resid), label={[font=\scriptsize\bfseries, text=blue!55!black]above:Stage 1: Self-Supervised Weather Anomaly Detection}] {};
+    \node[draw=orange!65!black, dashed, rounded corners=6pt, inner sep=8pt, fit=(fusion) (lgbm), label={[font=\scriptsize\bfseries, text=orange!65!black]below:Stage 2: Supervised Hybrid Classification}] {};
+\end{tikzpicture}%
+}
+\caption{Proposed two-stage anomaly-guided hybrid wildfire ignition prediction and two-tier explainability architecture.}
+\label{fig:hybrid_architecture}
+\end{figure}
 
 \subsection{Dataset and Variables}
 \label{subsec:dataset_variables}
@@ -57,7 +109,156 @@ standardization for the spatio-temporal weather cube) are fit exclusively on the
 
 Post-ignition attributes (such as burned area, fire cause, or suppression outcomes) are purged prior to training. For spatio-temporal modeling, each target 
 cell $c$ is paired with its $5 \times 5$ Chebyshev spatial neighborhood patch and a trailing temporal lookback window ($L = 30$ days for daily models or 
-$L = 72$ hours for hourly models), forming structured 5D environmental tensors conditioned on strictly non-leaky static terrain and coordinate context.
+$L = 72$ hours for hourly models), forming structured 5D environmental tensors conditioned on strictly non-leaky static terrain and coordinate context (Figure~\ref{fig:split_patch_diagram}).
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    font=\small,
+    arrow/.style={-{Stealth[length=2.2mm]}, thick, draw=black!75}
+]
+    % --- Panel (a): Chronological Split ---
+    \node[font=\bfseries\small, anchor=west] at (0, 3.3) {(a) Strict Chronological Split \& Leakage Prevention};
+
+    % Timeline bars
+    \draw[fill=blue!18, draw=blue!60!black, thick, rounded corners=2pt] (0, 2.0) rectangle (4.2, 2.8);
+    \node[align=center, font=\footnotesize\bfseries] at (2.1, 2.4) {Train (2014--2021)\\\normalfont\scriptsize Scalers \& ST-Trans fit};
+
+    \draw[fill=orange!20, draw=orange!70!black, thick, rounded corners=2pt] (4.35, 2.0) rectangle (6.25, 2.8);
+    \node[align=center, font=\footnotesize\bfseries] at (5.3, 2.4) {Val (2022)\\\normalfont\scriptsize $\boldsymbol{\sigma}_{\text{resid}}$ calib.};
+
+    \draw[fill=green!18, draw=green!55!black, thick, rounded corners=2pt] (6.4, 2.0) rectangle (8.4, 2.8);
+    \node[align=center, font=\footnotesize\bfseries] at (7.4, 2.4) {Test (2023+)\\\normalfont\scriptsize Unseen seasons};
+
+    % Timeline axis
+    \draw[arrow] (0, 1.55) -- (8.5, 1.55) node[right, font=\scriptsize] {Time};
+    \node[font=\scriptsize, anchor=north] at (0.2, 1.5) {2014};
+    \node[font=\scriptsize, anchor=north] at (4.28, 1.5) {2022};
+    \node[font=\scriptsize, anchor=north] at (6.33, 1.5) {2023};
+
+    % Leakage note box
+    \node[draw=gray!60, fill=gray!8, rounded corners=3pt, align=left, font=\scriptsize, text width=8.1cm, inner sep=5pt, anchor=north west] at (0, 0.95) {
+        $\bullet$ No random shuffling across years; strict past-to-future ordering.\\
+        $\bullet$ Post-ignition attributes (burned area, cause) removed.\\
+        $\bullet$ Out-of-fold Stage~1 residuals prevent in-sample memorization.
+    };
+
+    % --- Panel (b): 5x5 Spatial Patch + Lookback ---
+    \node[font=\bfseries\small, anchor=west] at (9.6, 3.3) {(b) $5\times 5$ Spatial Patch \& Lookback Window ($L$)};
+
+    % Draw 5x5 grid
+    \begin{scope}[shift={(10.1, 0.45)}, scale=0.48]
+        \foreach \x in {0,...,4} {
+            \foreach \y in {0,...,4} {
+                \ifnum\x=2
+                    \ifnum\y=2
+                        \filldraw[fill=orange!65, draw=black!80, thick] (\x,\y) rectangle (\x+1,\y+1);
+                        \node[font=\scriptsize\bfseries] at (\x+0.5,\y+0.5) {$c$};
+                    \else
+                        \filldraw[fill=blue!14, draw=blue!50!black] (\x,\y) rectangle (\x+1,\y+1);
+                    \fi
+                \else
+                    \filldraw[fill=blue!14, draw=blue!50!black] (\x,\y) rectangle (\x+1,\y+1);
+                \fi
+            }
+        }
+        \node[font=\scriptsize, anchor=north] at (2.5, -0.15) {$5\times 5$ neighborhood ($0.1^\circ$ grid)};
+    \end{scope}
+
+    % Lookback arrow to target step t
+    \draw[arrow] (13.0, 1.65) -- (15.1, 1.65);
+    \node[font=\scriptsize, align=center, above] at (14.05, 1.72) {Trailing $L$\\($30$\,d or $72$\,h)};
+    \node[draw=orange!70!black, fill=orange!15, rounded corners=3pt, align=center, font=\scriptsize\bfseries, inner sep=5pt] at (16.1, 1.65) {Target Step $t$\\Predict $\hat{\mathbf{x}}_{t,c}$};
+\end{tikzpicture}%
+}
+\caption{Leakage-free chronological data splitting (a) and $5\times 5$ spatial neighborhood patch with trailing lookback window $L$ centered on target cell $c$ (b).}
+\label{fig:split_patch_diagram}
+\end{figure}
+
+\subsubsection{Stage 1--to--Stage 2 Separation via Year-Blocked Out-of-Fold Residuals}
+\label{subsubsec:oof_leakage}
+
+Because the Stage~1 Spatio-Temporal Transformer is trained exclusively on fire-free ($y=0$) windows, scoring those same in-sample $y=0$ windows to train Stage~2 would introduce a subtle asymmetry: the Transformer would exhibit artificially low reconstruction errors on memorized $y=0$ days while producing larger errors on unseen ignition ($y=1$) days, regardless of actual weather severity. A downstream LightGBM classifier could exploit this in-sample versus out-of-sample gap during training and subsequently degrade at test time, when both $y=0$ and $y=1$ observations are unseen—echoing the severe metric inflation from data leakage documented in prior SenForFire work~\cite{lopes_using_2025}.
+
+To prevent cross-stage leakage, Stage~1 residuals for Stage~2 training are generated using \textbf{year-blocked out-of-fold (OOF) scoring} across the 2014--2021 training period (Figure~\ref{fig:oof_residual_flow}), following established two-stage and stacking practice~\cite{zhao_xgbod_2018,cho_anthropogenic_wildfire_2026}. Rather than random day-level $K$-fold splitting—which would still leak overlapping $L=30$-day or $72$-hour lookback windows across adjacent days—training years are partitioned by calendar year (or with a purge gap $\ge L$). For each fold $k$, Stage~1 is fit on fire-free windows from the remaining training years and used to score both $y=0$ and $y=1$ observations in held-out year $k$. Concatenating these out-of-fold predictions yields an unbiased residual matrix for training LightGBM, after which Stage~1 is refit on all 2014--2021 fire-free windows to score the validation (2022) and test (2023+) partitions.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    font=\small,
+    traincell/.style={draw=blue!60!black, fill=blue!16, minimum width=1.45cm, minimum height=0.58cm, font=\scriptsize},
+    oofcell/.style={draw=orange!75!black, fill=orange!28, minimum width=1.45cm, minimum height=0.58cm, font=\scriptsize\bfseries},
+    valcell/.style={draw=purple!65!black, fill=purple!16, minimum width=1.45cm, minimum height=0.58cm, font=\scriptsize},
+    testcell/.style={draw=green!55!black, fill=green!18, minimum width=1.45cm, minimum height=0.58cm, font=\scriptsize},
+    arrow/.style={-{Stealth[length=2.2mm]}, thick, draw=black!75}
+]
+    % Header labels
+    \node[font=\scriptsize\bfseries] at (1.0, 3.65) {2014--2015};
+    \node[font=\scriptsize\bfseries] at (2.6, 3.65) {2016--2017};
+    \node[font=\scriptsize\bfseries] at (4.2, 3.65) {2018--2019};
+    \node[font=\scriptsize\bfseries] at (5.8, 3.65) {2020--2021};
+    \node[font=\scriptsize\bfseries] at (7.55, 3.65) {Val (2022)};
+    \node[font=\scriptsize\bfseries] at (9.15, 3.65) {Test (2023+)};
+
+    % Fold 1
+    \node[font=\scriptsize\bfseries, anchor=east] at (0.1, 3.0) {Fold 1};
+    \node[oofcell]   (f1c1) at (1.0, 3.0) {OOF};
+    \node[traincell] (f1c2) at (2.6, 3.0) {Fit ($y=0$)};
+    \node[traincell] (f1c3) at (4.2, 3.0) {Fit ($y=0$)};
+    \node[traincell] (f1c4) at (5.8, 3.0) {Fit ($y=0$)};
+
+    % Fold 2
+    \node[font=\scriptsize\bfseries, anchor=east] at (0.1, 2.3) {Fold 2};
+    \node[traincell] (f2c1) at (1.0, 2.3) {Fit ($y=0$)};
+    \node[oofcell]   (f2c2) at (2.6, 2.3) {OOF};
+    \node[traincell] (f2c3) at (4.2, 2.3) {Fit ($y=0$)};
+    \node[traincell] (f2c4) at (5.8, 2.3) {Fit ($y=0$)};
+
+    % Fold 3
+    \node[font=\scriptsize\bfseries, anchor=east] at (0.1, 1.6) {Fold 3};
+    \node[traincell] (f3c1) at (1.0, 1.6) {Fit ($y=0$)};
+    \node[traincell] (f3c2) at (2.6, 1.6) {Fit ($y=0$)};
+    \node[oofcell]   (f3c3) at (4.2, 1.6) {OOF};
+    \node[traincell] (f3c4) at (5.8, 1.6) {Fit ($y=0$)};
+
+    % Fold 4
+    \node[font=\scriptsize\bfseries, anchor=east] at (0.1, 0.9) {Fold 4};
+    \node[traincell] (f4c1) at (1.0, 0.9) {Fit ($y=0$)};
+    \node[traincell] (f4c2) at (2.6, 0.9) {Fit ($y=0$)};
+    \node[traincell] (f4c3) at (4.2, 0.9) {Fit ($y=0$)};
+    \node[oofcell]   (f4c4) at (5.8, 0.9) {OOF};
+
+    % Full Refit Row
+    \draw[dashed, gray!60] (-0.8, 0.45) -- (9.95, 0.45);
+    \node[font=\scriptsize\bfseries, anchor=east] at (0.1, 0.0) {Full Refit};
+    \node[traincell] at (1.0, 0.0) {Fit ($y=0$)};
+    \node[traincell] at (2.6, 0.0) {Fit ($y=0$)};
+    \node[traincell] at (4.2, 0.0) {Fit ($y=0$)};
+    \node[traincell] at (5.8, 0.0) {Fit ($y=0$)};
+    \node[valcell]   (valb)  at (7.55, 0.0) {Score Val};
+    \node[testcell]  (testb) at (9.15, 0.0) {Score Test};
+
+    % Stage 2 LightGBM box on the right
+    \node[draw=orange!75!black, fill=orange!10, rounded corners=4pt, align=center, font=\footnotesize, text width=3.3cm, inner sep=6pt] (lgbm_train) at (12.2, 1.95) {
+        \textbf{Stage~2 LightGBM Train}\\
+        Out-of-fold $\mathbf{z}_{t,c}$\\
+        ($y=0$ and $y=1$ unseen\\by Stage~1)
+    };
+    \node[draw=green!55!black, fill=green!10, rounded corners=4pt, align=center, font=\footnotesize, text width=3.3cm, inner sep=6pt] (lgbm_eval) at (12.2, 0.0) {
+        \textbf{Stage~2 Eval / Test}\\
+        Unbiased $\mathbf{z}_{t,c}$ from\\full Stage~1 refit
+    };
+
+    % Arrows
+    \draw[arrow] (6.65, 1.95) -- (lgbm_train.west);
+    \draw[arrow] (testb.east) -- (lgbm_eval.west);
+\end{tikzpicture}%
+}
+\caption{Year-blocked out-of-fold (OOF) residual generation preventing cross-stage leakage between Stage~1 (trained on fire-free $y=0$ windows) and Stage~2 LightGBM.}
+\label{fig:oof_residual_flow}
+\end{figure}
 
 \subsection{Stage 1: Self-Supervised Spatio-Temporal Anomaly Detection}
 \label{subsec:stage1_anomaly}

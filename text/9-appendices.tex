@@ -1,13 +1,78 @@
-
-\chapter{Title for the first appendix}
+\chapter{Complete Dataset and Feature Inventory}
 \label{appendixA}
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sed efficitur magna, et laoreet elit. Praesent sed nulla est. Cras in sem nec sem posuere hendrerit eget eu ligula. Duis tincidunt, lacus quis sollicitudin porttitor, nibh lorem tempor elit, nec tempus nunc ante id felis.
+This appendix documents the complete feature inventory of the Portugal \texttt{WeatherStore} and R5 tabular pipelines used across Stage~1 (self-supervised spatio-temporal weather anomaly detection) and Stage~2 (hybrid gradient-boosted ignition classification). Consistent with the current codebase, categorical land-cover layers (such as COSc) are not included.
 
+\begin{table}[H]
+\centering
+\caption{Dynamic meteorological, soil, heat-flux, and Fire Weather Index (FWI) features.}
+\label{tab:app_weather_features}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Feature / Group} & \textbf{Variables} & \textbf{Units} & \textbf{Resolution} & \textbf{Stage 1 / Stage 2 Usage} \\
+\midrule
+Air \& Moisture (\texttt{OPERATIONAL}) & \texttt{temp}, \texttt{dewpoint}, \texttt{humidity}, \texttt{vpd} & $^\circ$C, \%, kPa & Hourly / Daily & Stage~1 input \& target channels; Stage~2 \texttt{core} \\
+Wind (\texttt{OPERATIONAL}) & \texttt{u10}, \texttt{v10}, \texttt{wind\_speed} & m\,s$^{-1}$ & Hourly / Daily & Stage~1 directional \& speed anomaly channels; Stage~2 \texttt{core} \\
+Precipitation \& Pressure & \texttt{precip}, \texttt{pressure} & mm, Pa & Hourly / Daily & Stage~1 channels; Stage~2 \texttt{core} \& \texttt{dry} \\
+Soil State & \texttt{soil\_temp\_1}, \texttt{soil\_moist\_1--3} & K / $^\circ$C, m$^3$\,m$^{-3}$ & Hourly / Daily & Stage~1 subsurface moisture/thermal channels \\
+Surface Heat Fluxes & \texttt{latent\_heat}, \texttt{sensible\_heat} & J\,m$^{-2}$ & Hourly / Daily & Stage~1 surface energy-balance channels \\
+Daily Extremes (\texttt{extremes}) & \texttt{tmax\_24h}, \texttt{rhmin\_24h}, \texttt{wsmax\_24h}, \texttt{vpdmax\_24h} & $^\circ$C, \%, m\,s$^{-1}$, kPa & Daily & Stage~1 daily sequence (\texttt{SEQ\_DAILY}) \& Stage~2 \\
+Drought Windows (\texttt{dry}) & \texttt{rain\_24h/72h/168h/720h}, \texttt{rain\_90d}, \texttt{days\_since\_rain} & mm, days & Daily / Hourly & Stage~2 tabular drought memory \\
+FWI Indices (\texttt{fwi}) & \texttt{ffmc}, \texttt{dmc}, \texttt{dc}, \texttt{isi}, \texttt{bui}, \texttt{fwi} & Dimensionless & Daily (12:00 UTC) & Stage~1 daily sequence \& Stage~2 \texttt{fwi} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Static DEM topographic attributes (\texttt{cell\_terrain.parquet}) and R5 spatio-temporal context groups.}
+\label{tab:app_static_fire_features}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Group} & \textbf{Variables} & \textbf{Type} & \textbf{Stage 1 / Stage 2 Usage} \\
+\midrule
+Topography (\texttt{terrain}) & \texttt{slope\_mean}, \texttt{slope\_std}, \texttt{slope\_p90}, \texttt{roughness\_mean}, \texttt{roughness\_std}, \texttt{eastness}, \texttt{northness}, \texttt{south\_share} & Static ($0.1^\circ$ cell) & Stage~1 static terrain conditioning; Stage~2 \texttt{terrain} \\
+Spatial Coords (\texttt{space}) & \texttt{lat}, \texttt{lon} & Static ($0.1^\circ$ cell) & Stage~1 geographic conditioning; Stage~2 \texttt{space} \\
+Calendar (\texttt{time}) & \texttt{hour\_sin/cos} (hourly), \texttt{doy\_sin/cos}, \texttt{dow}, \texttt{holiday} & Deterministic & Stage~1 seasonal context (no \texttt{dow}/\texttt{holiday} leak); Stage~2 \texttt{time} \\
+Fire Priors (\texttt{prior}) & \texttt{cell\_prior}, \texttt{cell\_month\_prior} & Historical & Stage~2 only (excluded from Stage~1 weather baseline) \\
+Fire Recency (\texttt{recency}) & \texttt{days\_since\_cell\_fire}, \texttt{cell\_fires\_365d} & Historical & Stage~2 only \\
+Neighbor Fires (\texttt{nbr}) & \texttt{nbr\_prior}, \texttt{nbr\_month\_prior}, \texttt{nbr\{1,2\}\_fires\_\{30,365\}d}, \texttt{days\_since\_nbr\_fire} & Historical & Stage~2 only \\
+Hawkes Intensity (\texttt{hawkes}) & \texttt{hk\_t\{7,30\}\_s\{10,30\}} ($\tau \in \{7,30\}\,\text{d}$, $\sigma \in \{10,30\}\,\text{km}$) & Historical & Stage~2 only \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \cleardoublepage
-\chapter{Title for the second appendix}
+\chapter{Baseline and Model Configuration Summary}
 \label{appendixB}
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sed efficitur magna, et laoreet elit. Praesent sed nulla est. Cras in sem nec sem posuere hendrerit eget eu ligula. Duis tincidunt, lacus quis sollicitudin porttitor, nibh lorem tempor elit, nec tempus nunc ante id felis.
+For reproducibility, Table~\ref{tab:app_model_configs} summarizes the default architectural hyperparameters, data-splitting configuration, and evaluation protocols implemented for the proposed two-stage hybrid framework and all benchmark baselines.
 
+\begin{table}[H]
+\centering
+\caption{Model architectures, baseline configurations, and chronological evaluation settings.}
+\label{tab:app_model_configs}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Component / Model} & \textbf{Key Hyperparameters} & \textbf{Training \& Evaluation Details} \\
+\midrule
+Stage~1 ST-Transformer (\texttt{STAnomalyDetector}) & \texttt{d\_model}=96, \texttt{n\_heads}=4, \texttt{n\_spatial\_layers}=2, \texttt{n\_temporal\_layers}=2, \texttt{dropout}=0.1, \texttt{epochs}=10 & Factorized S-MSA + T-MSA over $5\times 5$ neighborhood (\texttt{n\_nbr}=25, \texttt{center\_idx}=12); lookback $L=30$\,d (daily) or $L=72$\,h (hourly); trained on fire-free windows; $\boldsymbol{\sigma}_{\text{resid}}$ calibrated on validation \\
+Stage~2 Hybrid Classifier (LightGBM) & Gradient boosted decision trees on out-of-fold $\mathbf{z}_{t,c}$ + R5 tabular features & Tabular features scaled via \texttt{QuantileTransformer} (fit on train only); TreeSHAP attribution for Stage~2 explainability \\
+Standalone LightGBM Baseline & Same LightGBM setup on R5 features only & Trained without Stage~1 Transformer residuals to isolate hybrid gain \\
+Standalone Supervised ST-Transformer & \texttt{d\_model}=96, \texttt{n\_heads}=4, \texttt{epochs}=12 & Trained end-to-end directly on binary ignition labels \\
+PyOD Anomaly Baselines & \texttt{IForest} (\texttt{n\_estimators}=200), \texttt{ECOD}, \texttt{COPOD}, \texttt{HBOS}, \texttt{PCA} & Flattened sliding-window baselines fit on normal windows using identical target channels \\
+Chronological Split \& Evaluation & Train $\ge$ 2014-02-01, 1 validation year, Test $\ge$ 2023-01-01 & Bootstrap draws = 300; daily Top-$k \in \{10, 25, 50\}$; adaptive budgets $\{1\%, 5\%\}$ (daily) and $\{0.1\%, 0.5\%, 1\%, 5\%\}$ (hourly); large fires $\ge 10$\,ha, $\ge 100$\,ha \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\cleardoublepage
